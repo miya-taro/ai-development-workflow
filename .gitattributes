@@ -1,0 +1,2 @@
+# The reference-source manifest hashes the exact OOXML bytes, including line endings.
+/templates/design/reference-source/parts/** -text

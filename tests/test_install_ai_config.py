@@ -124,6 +124,10 @@ class InstallAiConfigTests(unittest.TestCase):
         payload = self.project / '.ai-workflow'
         self.assertTrue((payload / 'config/copilot/copilot-instructions.md').is_file())
         self.assertTrue((payload / 'scripts/convert_pdf.py').is_file())
+        self.assertEqual((payload / 'LICENSE').read_bytes(), (ROOT / 'LICENSE').read_bytes())
+        self.assertEqual((payload / 'THIRD_PARTY_NOTICES.md').read_bytes(), (ROOT / 'THIRD_PARTY_NOTICES.md').read_bytes())
+        self.assertTrue((payload / 'docs/licenses/GPL-2.0-or-later.txt').is_file())
+        self.assertTrue((payload / 'templates/design/reference-source/manifest.json').is_file())
         self.assertFalse((payload / '.github').exists())
         self.assertFalse((payload / '.tools').exists())
         self.assertFalse(list(payload.rglob('*.exe')))

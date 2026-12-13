@@ -2,6 +2,8 @@
 
 [設計書テンプレート](design.md)をフォルダごとコピーし、Markdownと必要な画像を編集します。設計内容の原本は `.md` とし、WordとExcelはその版から生成します。
 
+Wordの `reference.docx` はPandoc由来の参照データを変更したもので、GPL-2.0-or-laterの通知と[編集可能なOOXML](reference-source/README.md)を添付しています。独立した変換スクリプト・原稿例のMITとは区別します。[適用範囲](../../THIRD_PARTY_NOTICES.md)
+
 | 要素 | 原本での書き方 | Word・Excelでの扱い |
 | --- | --- | --- |
 | 見出し | `#` は文書名に1回、`##` は章、`###` は章内の節に使う。 | Wordは見出し階層に反映。Excelは `##` ごとに1シートを作り、`###` は同じシートに置く。 |

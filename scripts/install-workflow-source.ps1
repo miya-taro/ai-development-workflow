@@ -21,7 +21,7 @@ if (Test-Path -LiteralPath $manifestPath) {
     foreach ($property in $previous.files.PSObject.Properties) { $previousFiles[$property.Name] = $property.Value }
 }
 $folders = @('config', 'scripts', 'docs', 'templates', 'benchmarks', 'tests', 'examples')
-$names = @('README.md', 'TOOL-SELECTION.md', 'OUTPUT-TOOL-SELECTION.md', 'setup.ps1', 'env.ps1', '.gitignore')
+$names = @('README.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'TOOL-SELECTION.md', 'OUTPUT-TOOL-SELECTION.md', 'setup.ps1', 'env.ps1', '.gitignore', '.gitattributes')
 $files = @()
 foreach ($folder in $folders) {
     $files += Get-ChildItem -LiteralPath (Join-Path $sourceRoot $folder) -File -Recurse |
