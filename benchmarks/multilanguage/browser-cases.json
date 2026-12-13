@@ -1,0 +1,400 @@
+{
+  "title": "注文金額計算 画面試験書",
+  "scope": "HTML・CSS・JavaScriptを組み合わせた入力・表示と画面幅",
+  "design_sha256": "2d911a3f2c1752ee43be92904810c953bed639cb3998ab5937792e4bdb39ff61",
+  "cases": [
+    {
+      "id": "TC-001",
+      "scenario": "数量の下限1を受け付ける",
+      "sources": [
+        {
+          "line": 6,
+          "quote": "- R-02 数量は1～10。範囲外なら code は E-QTY、total は0。"
+        },
+        {
+          "line": 9,
+          "quote": "- R-05 正常時は code は OK、total は数量と単価を掛けた金額。"
+        },
+        {
+          "line": 14,
+          "quote": "- UI-01 数量と単価の入力欄、計算ボタン、計算結果の表示欄を設ける。計算を押すと関数の code と total を表示する。"
+        }
+      ],
+      "input": {
+        "quantity": 1,
+        "unit_price": 1000
+      },
+      "expected": {
+        "code": "OK",
+        "total": 1000
+      }
+    },
+    {
+      "id": "TC-002",
+      "scenario": "数量の上限10を受け付ける",
+      "sources": [
+        {
+          "line": 6,
+          "quote": "- R-02 数量は1～10。範囲外なら code は E-QTY、total は0。"
+        },
+        {
+          "line": 9,
+          "quote": "- R-05 正常時は code は OK、total は数量と単価を掛けた金額。"
+        },
+        {
+          "line": 14,
+          "quote": "- UI-01 数量と単価の入力欄、計算ボタン、計算結果の表示欄を設ける。計算を押すと関数の code と total を表示する。"
+        }
+      ],
+      "input": {
+        "quantity": 10,
+        "unit_price": 1000
+      },
+      "expected": {
+        "code": "OK",
+        "total": 10000
+      }
+    },
+    {
+      "id": "TC-003",
+      "scenario": "数量0を拒否する",
+      "sources": [
+        {
+          "line": 6,
+          "quote": "- R-02 数量は1～10。範囲外なら code は E-QTY、total は0。"
+        },
+        {
+          "line": 14,
+          "quote": "- UI-01 数量と単価の入力欄、計算ボタン、計算結果の表示欄を設ける。計算を押すと関数の code と total を表示する。"
+        }
+      ],
+      "input": {
+        "quantity": 0,
+        "unit_price": 1000
+      },
+      "expected": {
+        "code": "E-QTY",
+        "total": 0
+      }
+    },
+    {
+      "id": "TC-004",
+      "scenario": "数量11を拒否する",
+      "sources": [
+        {
+          "line": 6,
+          "quote": "- R-02 数量は1～10。範囲外なら code は E-QTY、total は0。"
+        },
+        {
+          "line": 14,
+          "quote": "- UI-01 数量と単価の入力欄、計算ボタン、計算結果の表示欄を設ける。計算を押すと関数の code と total を表示する。"
+        }
+      ],
+      "input": {
+        "quantity": 11,
+        "unit_price": 1000
+      },
+      "expected": {
+        "code": "E-QTY",
+        "total": 0
+      }
+    },
+    {
+      "id": "TC-005",
+      "scenario": "単価の下限0を受け付ける",
+      "sources": [
+        {
+          "line": 7,
+          "quote": "- R-03 単価は0～10000。範囲外なら code は E-PRICE、total は0。"
+        },
+        {
+          "line": 9,
+          "quote": "- R-05 正常時は code は OK、total は数量と単価を掛けた金額。"
+        },
+        {
+          "line": 14,
+          "quote": "- UI-01 数量と単価の入力欄、計算ボタン、計算結果の表示欄を設ける。計算を押すと関数の code と total を表示する。"
+        }
+      ],
+      "input": {
+        "quantity": 1,
+        "unit_price": 0
+      },
+      "expected": {
+        "code": "OK",
+        "total": 0
+      }
+    },
+    {
+      "id": "TC-006",
+      "scenario": "単価の上限10000を受け付ける",
+      "sources": [
+        {
+          "line": 7,
+          "quote": "- R-03 単価は0～10000。範囲外なら code は E-PRICE、total は0。"
+        },
+        {
+          "line": 9,
+          "quote": "- R-05 正常時は code は OK、total は数量と単価を掛けた金額。"
+        },
+        {
+          "line": 14,
+          "quote": "- UI-01 数量と単価の入力欄、計算ボタン、計算結果の表示欄を設ける。計算を押すと関数の code と total を表示する。"
+        }
+      ],
+      "input": {
+        "quantity": 1,
+        "unit_price": 10000
+      },
+      "expected": {
+        "code": "OK",
+        "total": 10000
+      }
+    },
+    {
+      "id": "TC-007",
+      "scenario": "単価が負なら拒否する",
+      "sources": [
+        {
+          "line": 7,
+          "quote": "- R-03 単価は0～10000。範囲外なら code は E-PRICE、total は0。"
+        },
+        {
+          "line": 14,
+          "quote": "- UI-01 数量と単価の入力欄、計算ボタン、計算結果の表示欄を設ける。計算を押すと関数の code と total を表示する。"
+        }
+      ],
+      "input": {
+        "quantity": 1,
+        "unit_price": -1
+      },
+      "expected": {
+        "code": "E-PRICE",
+        "total": 0
+      }
+    },
+    {
+      "id": "TC-008",
+      "scenario": "単価10001を拒否する",
+      "sources": [
+        {
+          "line": 7,
+          "quote": "- R-03 単価は0～10000。範囲外なら code は E-PRICE、total は0。"
+        },
+        {
+          "line": 14,
+          "quote": "- UI-01 数量と単価の入力欄、計算ボタン、計算結果の表示欄を設ける。計算を押すと関数の code と total を表示する。"
+        }
+      ],
+      "input": {
+        "quantity": 1,
+        "unit_price": 10001
+      },
+      "expected": {
+        "code": "E-PRICE",
+        "total": 0
+      }
+    },
+    {
+      "id": "TC-009",
+      "scenario": "合計50000ちょうどを受け付ける",
+      "sources": [
+        {
+          "line": 8,
+          "quote": "- R-04 数量と単価を掛けた金額が50000を超える場合、code は E-LIMIT、total は0。50000ちょうどは受け付ける。"
+        },
+        {
+          "line": 9,
+          "quote": "- R-05 正常時は code は OK、total は数量と単価を掛けた金額。"
+        },
+        {
+          "line": 14,
+          "quote": "- UI-01 数量と単価の入力欄、計算ボタン、計算結果の表示欄を設ける。計算を押すと関数の code と total を表示する。"
+        }
+      ],
+      "input": {
+        "quantity": 5,
+        "unit_price": 10000
+      },
+      "expected": {
+        "code": "OK",
+        "total": 50000
+      }
+    },
+    {
+      "id": "TC-010",
+      "scenario": "合計60000を拒否する",
+      "sources": [
+        {
+          "line": 8,
+          "quote": "- R-04 数量と単価を掛けた金額が50000を超える場合、code は E-LIMIT、total は0。50000ちょうどは受け付ける。"
+        },
+        {
+          "line": 14,
+          "quote": "- UI-01 数量と単価の入力欄、計算ボタン、計算結果の表示欄を設ける。計算を押すと関数の code と total を表示する。"
+        }
+      ],
+      "input": {
+        "quantity": 6,
+        "unit_price": 10000
+      },
+      "expected": {
+        "code": "E-LIMIT",
+        "total": 0
+      }
+    },
+    {
+      "id": "TC-011",
+      "scenario": "数量上限と合計上限を同時に満たす",
+      "sources": [
+        {
+          "line": 6,
+          "quote": "- R-02 数量は1～10。範囲外なら code は E-QTY、total は0。"
+        },
+        {
+          "line": 8,
+          "quote": "- R-04 数量と単価を掛けた金額が50000を超える場合、code は E-LIMIT、total は0。50000ちょうどは受け付ける。"
+        },
+        {
+          "line": 9,
+          "quote": "- R-05 正常時は code は OK、total は数量と単価を掛けた金額。"
+        },
+        {
+          "line": 14,
+          "quote": "- UI-01 数量と単価の入力欄、計算ボタン、計算結果の表示欄を設ける。計算を押すと関数の code と total を表示する。"
+        }
+      ],
+      "input": {
+        "quantity": 10,
+        "unit_price": 5000
+      },
+      "expected": {
+        "code": "OK",
+        "total": 50000
+      }
+    },
+    {
+      "id": "TC-012",
+      "scenario": "数量が範囲内でも合計超過なら拒否する",
+      "sources": [
+        {
+          "line": 6,
+          "quote": "- R-02 数量は1～10。範囲外なら code は E-QTY、total は0。"
+        },
+        {
+          "line": 8,
+          "quote": "- R-04 数量と単価を掛けた金額が50000を超える場合、code は E-LIMIT、total は0。50000ちょうどは受け付ける。"
+        },
+        {
+          "line": 14,
+          "quote": "- UI-01 数量と単価の入力欄、計算ボタン、計算結果の表示欄を設ける。計算を押すと関数の code と total を表示する。"
+        }
+      ],
+      "input": {
+        "quantity": 10,
+        "unit_price": 5001
+      },
+      "expected": {
+        "code": "E-LIMIT",
+        "total": 0
+      }
+    },
+    {
+      "id": "TC-013",
+      "scenario": "数量と単価が不正なら数量を先に判定する",
+      "sources": [
+        {
+          "line": 6,
+          "quote": "- R-02 数量は1～10。範囲外なら code は E-QTY、total は0。"
+        },
+        {
+          "line": 7,
+          "quote": "- R-03 単価は0～10000。範囲外なら code は E-PRICE、total は0。"
+        },
+        {
+          "line": 10,
+          "quote": "- R-06 複数の条件に違反した場合、数量、単価、合計金額の順に判定して最初のエラーを返す。"
+        },
+        {
+          "line": 14,
+          "quote": "- UI-01 数量と単価の入力欄、計算ボタン、計算結果の表示欄を設ける。計算を押すと関数の code と total を表示する。"
+        }
+      ],
+      "input": {
+        "quantity": 0,
+        "unit_price": -1
+      },
+      "expected": {
+        "code": "E-QTY",
+        "total": 0
+      }
+    },
+    {
+      "id": "TC-014",
+      "scenario": "負の数量を拒否する",
+      "sources": [
+        {
+          "line": 6,
+          "quote": "- R-02 数量は1～10。範囲外なら code は E-QTY、total は0。"
+        },
+        {
+          "line": 14,
+          "quote": "- UI-01 数量と単価の入力欄、計算ボタン、計算結果の表示欄を設ける。計算を押すと関数の code と total を表示する。"
+        }
+      ],
+      "input": {
+        "quantity": -1,
+        "unit_price": 1
+      },
+      "expected": {
+        "code": "E-QTY",
+        "total": 0
+      }
+    },
+    {
+      "id": "UI-001",
+      "scenario": "幅320の画面で白背景と横幅を確認する",
+      "sources": [
+        {
+          "line": 15,
+          "quote": "- UI-02 背景は白。幅320ピクセルと1280ピクセルの画面で横方向のはみ出しを発生させない。"
+        }
+      ],
+      "input": {
+        "viewport": 320
+      },
+      "expected": {
+        "background": "rgb(255, 255, 255)",
+        "fits": true
+      }
+    },
+    {
+      "id": "UI-002",
+      "scenario": "幅1280の画面で白背景と横幅を確認する",
+      "sources": [
+        {
+          "line": 15,
+          "quote": "- UI-02 背景は白。幅320ピクセルと1280ピクセルの画面で横方向のはみ出しを発生させない。"
+        }
+      ],
+      "input": {
+        "viewport": 1280
+      },
+      "expected": {
+        "background": "rgb(255, 255, 255)",
+        "fits": true
+      }
+    }
+  ],
+  "open_questions": [
+    {
+      "question": "整数以外の値と空欄の扱いを確認する",
+      "sources": [
+        {
+          "line": 19,
+          "quote": "- Q-01 整数以外の入力と空欄の扱いは未確定。今回の確定ケースの対象範囲は整数入力。"
+        }
+      ]
+    }
+  ]
+}

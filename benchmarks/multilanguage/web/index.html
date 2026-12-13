@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>注文金額の計算</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <main>
+    <h1>注文金額の計算</h1>
+    <form>
+      <label>数量<input name="quantity" type="number" step="1" value="1"></label>
+      <label>単価<input name="unit_price" type="number" step="1" value="1000"></label>
+      <button type="submit">計算</button>
+    </form>
+    <p role="status" aria-live="polite">結果 <span id="code">未計算</span> 金額 <span id="total">0</span> 円</p>
+  </main>
+</body>
+</html>

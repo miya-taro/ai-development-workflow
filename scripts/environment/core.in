@@ -1,0 +1,3 @@
+-r ../design-export-requirements.txt
+opendockit==0.4.2
+pytest==9.2.0

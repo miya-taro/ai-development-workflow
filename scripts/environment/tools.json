@@ -1,0 +1,77 @@
+{
+  "uv": {
+    "filename": "uv-0.13.9-win-x64.zip",
+    "url": "https://releases.astral.sh/github/uv/releases/download/0.13.9/uv-x86_64-pc-windows-msvc.zip",
+    "sha256": "edd61f7f5728a56cc62455386661860bdfc7bab65872f39b0c25bdcc1d8e1beb"
+  },
+  "quarto": {
+    "filename": "quarto-1.11.9-win.zip",
+    "url": "https://github.com/quarto-dev/quarto-cli/releases/download/v1.11.9/quarto-1.11.9-win.zip",
+    "sha256": "eda220a2f39c392f622049de013ddf7b4dfdf019ba877f251be14ce43e5734d1",
+    "destination": "quarto"
+  },
+  "node": {
+    "filename": "node-v24.24.0-win-x64.zip",
+    "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-win-x64.zip",
+    "sha256": "97cde0e6f2bfc44422cdb37ea507ca06f257b8bd70852ee532d44684e46561fc",
+    "destination": "node"
+  },
+  "zig": {
+    "filename": "zig-x86_64-windows-0.15.2.zip",
+    "url": "https://ziglang.org/download/0.15.2/zig-x86_64-windows-0.15.2.zip",
+    "sha256": "3a0ed1e8799a2f8ce2a6e6290a9ff22e6906f8227865911fb7ddedc3cc14cb0c",
+    "destination": "zig"
+  },
+  "unity": {
+    "filename": "unity-2.7.0.tgz",
+    "url": "https://api.github.com/repos/ThrowTheSwitch/Unity/tarball/v2.7.0",
+    "sha256": "4de1f156678176416359b1aa344d3ae60055e5d6de7e2a5ec04ce4274082b434",
+    "destination": "unity",
+    "strip_root": true
+  },
+  "php": {
+    "filename": "php-8.4.28-win-x64.zip",
+    "url": "https://windows.php.net/downloads/releases/php-8.4.28-nts-Win32-vs17-x64.zip",
+    "sha256": "c1f9280588b7b6ad7b518969022f0b0175f106fab9d0639ad0e4ce7cd47ac1ed",
+    "destination": "php"
+  },
+  "phpunit": {
+    "filename": "phpunit-12.5.48.phar",
+    "url": "https://phar.phpunit.de/phpunit-12.5.48.phar",
+    "sha256": "a6c8e768b9b7693f7c92d07302af12078e673e0c5d961ad7940925372f9113c1",
+    "destination": "phpunit.phar"
+  },
+  "playwright_test": {
+    "filename": "playwright-test-1.66.0.tgz",
+    "url": "https://registry.npmjs.org/@playwright/test/-/test-1.66.0.tgz",
+    "sha256": "9bfe244027a8a9dcc0cbdce8d990b7e67794845bf412900dd908146b991fc456",
+    "destination": "node_modules/@playwright/test",
+    "strip_root": true
+  },
+  "playwright": {
+    "filename": "playwright-1.66.0.tgz",
+    "url": "https://registry.npmjs.org/playwright/-/playwright-1.66.0.tgz",
+    "sha256": "b32ea4c01fcedb2ed06dbb1c220834880fd7429f5f34070430fd44f0d1ea4569",
+    "destination": "node_modules/playwright",
+    "strip_root": true
+  },
+  "playwright_core": {
+    "filename": "playwright-core-1.66.0.tgz",
+    "url": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.66.0.tgz",
+    "sha256": "48c71e982a7bfa578df2dd534f26aab915d19e85ea7aa931ea550da25ef30890",
+    "destination": "node_modules/playwright-core",
+    "strip_root": true
+  },
+  "mmdr": {
+    "filename": "mmdr-0.3.1-win-x64.zip",
+    "url": "https://github.com/1jehuang/mermaid-rs-renderer/releases/download/v0.3.1/mmdr-x86_64-pc-windows-msvc.zip",
+    "sha256": "11df20c6a2b22c6dad95a8f0176c5530d4dc9de36ef289653ee9fea13027b14c",
+    "destination": "mmdr"
+  },
+  "headless_shell": {
+    "filename": "chrome-headless-shell-160.0.8195.19-win64.zip",
+    "url": "https://cdn.playwright.dev/builds/cft/160.0.8195.19/win64/chrome-headless-shell-win64.zip",
+    "sha256": "4dec27f774b4f0dd935c81fcddd480ec8bba5f80acc3d57331164966d7dd9e25",
+    "destination": "headless-shell"
+  }
+}

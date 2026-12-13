@@ -1,0 +1,108 @@
+﻿name,version,declared_license,license_classifiers,upstream
+accelerate,1.16.0,Apache,License :: OSI Approved :: Apache Software License,https://pypi.org/project/accelerate/1.16.0/
+annotated-doc,0.0.7,MIT,,https://github.com/fastapi/annotated-doc
+annotated-types,0.8.0,MIT,License :: OSI Approved :: MIT License,https://github.com/annotated-types/annotated-types
+anyio,4.16.0,MIT,,https://pypi.org/project/anyio/4.16.0/
+attrs,26.1.0,MIT,,https://pypi.org/project/attrs/26.1.0/
+beautifulsoup4,4.15.0,MIT License,License :: OSI Approved :: MIT License,https://pypi.org/project/beautifulsoup4/4.15.0/
+certifi,2026.11.20,MPL-2.0,License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0),https://github.com/certifi/python-certifi
+cffi,2.1.1,MIT-0,,https://pypi.org/project/cffi/2.1.1/
+charset-normalizer,3.5.3,MIT,,https://pypi.org/project/charset-normalizer/3.5.3/
+click,8.5.1,BSD-3-Clause,,https://github.com/pallets/click/
+colorama,0.4.6,License :: OSI Approved :: BSD License,License :: OSI Approved :: BSD License,https://pypi.org/project/colorama/0.4.6/
+colorlog,6.12.0,MIT License,License :: OSI Approved :: MIT License,https://pypi.org/project/colorlog/6.12.0/
+cryptography,51.0.1,Apache-2.0 OR BSD-3-Clause,,https://pypi.org/project/cryptography/51.0.1/
+defusedxml,0.7.1,PSFL,License :: OSI Approved :: Python Software Foundation License,https://pypi.org/project/defusedxml/0.7.1/
+doclang,0.11.0,Apache-2.0,,https://github.com/doclang-project/doclang
+docling-core,2.110.0,MIT,,https://pypi.org/project/docling-core/2.110.0/
+docling-ibm-models,4.0.5,MIT,,https://pypi.org/project/docling-ibm-models/4.0.5/
+docling-parse,7.29.1,MIT,,https://github.com/docling-project/docling-parse
+docling-slim,2.158.0,MIT,,https://pypi.org/project/docling-slim/2.158.0/
+et_xmlfile,2.0.0,MIT,License :: OSI Approved :: MIT License,https://foss.heptapod.net/openpyxl/et_xmlfile
+filelock,4.5.2,MIT,,https://github.com/tox-dev/filelock
+filetype,1.2.0,MIT,License :: OSI Approved :: MIT License,https://pypi.org/project/filetype/1.2.0/
+flatbuffers,26.12.11,Apache 2.0,,https://github.com/google/flatbuffers
+fsspec,2026.9.0,BSD-3-Clause,,https://pypi.org/project/fsspec/2026.9.0/
+h11,0.16.0,MIT,License :: OSI Approved :: MIT License,https://pypi.org/project/h11/0.16.0/
+hf-xet,1.8.2,Apache-2.0,License :: OSI Approved :: Apache Software License,https://github.com/huggingface/xet-core.git
+html5lib,1.1,MIT License,License :: OSI Approved :: MIT License,https://pypi.org/project/html5lib/1.1/
+httpcore2,2.18.1,BSD-3-Clause,License :: OSI Approved :: BSD License,https://github.com/pydantic/httpx2/blob/main/src/httpcore2
+httpx2,2.18.1,BSD-3-Clause,License :: OSI Approved :: BSD License,https://github.com/pydantic/httpx2
+huggingface_hub,2.7.0,Apache-2.0,License :: OSI Approved :: Apache Software License,https://pypi.org/project/huggingface_hub/2.7.0/
+idna,3.22,BSD-3-Clause,,https://github.com/kjd/idna
+iniconfig,2.3.1,MIT,,https://pypi.org/project/iniconfig/2.3.1/
+Jinja2,3.1.6,License :: OSI Approved :: BSD License,License :: OSI Approved :: BSD License,https://github.com/pallets/jinja/
+jsonref,1.1.0,MIT,,https://pypi.org/project/jsonref/1.1.0/
+jsonschema,4.26.0,MIT,,https://github.com/python-jsonschema/jsonschema
+jsonschema-specifications,2025.9.1,MIT,,https://github.com/python-jsonschema/jsonschema-specifications
+junit-xml,1.9,MIT,License :: Freely Distributable / License :: OSI Approved :: MIT License,https://pypi.org/project/junit-xml/1.9/
+kernels,0.19.1,Apache-2.0,,https://pypi.org/project/kernels/0.19.1/
+langcodes,3.5.1,License :: OSI Approved :: MIT License,License :: OSI Approved :: MIT License,https://github.com/georgkrause/langcodes
+latex2mathml,3.81.1,MIT,,https://pypi.org/project/latex2mathml/3.81.1/
+lxml,6.2.1,BSD-3-Clause,,https://github.com/lxml/lxml
+markdown-it-py,4.3.0,License :: OSI Approved :: MIT License,License :: OSI Approved :: MIT License,https://pypi.org/project/markdown-it-py/4.3.0/
+MarkupSafe,3.0.4,BSD-3-Clause,,https://github.com/pallets/markupsafe/
+mdurl,0.1.2,License :: OSI Approved :: MIT License,License :: OSI Approved :: MIT License,https://pypi.org/project/mdurl/0.1.2/
+mpmath,1.3.0,BSD,License :: OSI Approved :: BSD License,https://github.com/fredrik-johansson/mpmath
+networkx,3.7,BSD-3-Clause,,https://pypi.org/project/networkx/3.7/
+numpy,2.5.5,BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0,,https://pypi.org/project/numpy/2.5.5/
+olefile,0.47,BSD,License :: OSI Approved :: BSD License,https://pypi.org/project/olefile/0.47/
+omegaconf,2.4.0,License :: OSI Approved :: BSD License,License :: OSI Approved :: BSD License,https://pypi.org/project/omegaconf/2.4.0/
+onnxruntime,1.32.0,MIT License,License :: OSI Approved :: MIT License,https://pypi.org/project/onnxruntime/1.32.0/
+opencv-python-headless,5.1.0.95,Apache 2.0,License :: OSI Approved :: Apache Software License,https://pypi.org/project/opencv-python-headless/5.1.0.95/
+opendockit,0.4.2,MIT,,https://pypi.org/project/opendockit/0.4.2/
+openpyxl,3.1.5,MIT,License :: OSI Approved :: MIT License,https://foss.heptapod.net/openpyxl/openpyxl
+packaging,26.4,Apache-2.0 OR BSD-2-Clause,,https://github.com/pypa/packaging
+pandas,3.1.2,BSD-3-Clause,,https://pypi.org/project/pandas/3.1.2/
+pdfminer.six,20260107,MIT,,https://pypi.org/project/pdfminer.six/20260107/
+pdfplumber,0.11.11,License :: OSI Approved :: MIT License,License :: OSI Approved :: MIT License,https://pypi.org/project/pdfplumber/0.11.11/
+pillow,13.0.0,MIT-CMU,,https://github.com/python-pillow/Pillow
+pluggy,1.7.0,MIT,License :: OSI Approved :: MIT License,https://github.com/pytest-dev/pluggy
+protobuf,7.37.0,BSD-3-Clause,,https://pypi.org/project/protobuf/7.37.0/
+psutil,7.2.2,BSD-3-Clause,,https://pypi.org/project/psutil/7.2.2/
+pyclipper,1.4.0,MIT,License :: OSI Approved / License :: OSI Approved :: MIT License,https://pypi.org/project/pyclipper/1.4.0/
+pycparser,3.12,BSD-3-Clause,,https://pypi.org/project/pycparser/3.12/
+pydantic,2.14.4,MIT,,https://github.com/pydantic/pydantic
+pydantic_core,2.50.5,MIT,,https://github.com/pydantic/pydantic/tree/main/pydantic-core
+pydantic-settings,2.16.4,MIT,License :: OSI Approved :: MIT License,https://github.com/pydantic/pydantic-settings
+Pygments,2.21.0,BSD-2-Clause,,https://github.com/pygments/pygments
+pyparsing,3.3.3,MIT,,https://github.com/pyparsing/pyparsing.git
+pypdfium2,5.15.2,"BSD-3-Clause, Apache-2.0, dependency licenses",,https://github.com/pypdfium2-team/pypdfium2
+pytest,9.2.0,MIT,,https://github.com/pytest-dev/pytest
+python-dateutil,4.0.0,BSD-3-Clause,,https://github.com/dateutil/dateutil
+python-docx,1.2.0,MIT,License :: OSI Approved :: MIT License,https://github.com/python-openxml/python-docx
+python-dotenv,1.2.4,BSD-3-Clause,,https://github.com/theskumar/python-dotenv
+python-pptx,1.0.2,MIT,License :: OSI Approved :: MIT License,https://github.com/scanny/python-pptx
+pywin32,312,PSF,License :: OSI Approved :: Python Software Foundation License,https://pypi.org/project/pywin32/312/
+PyYAML,6.0.4,MIT,License :: OSI Approved :: MIT License,https://pypi.org/project/PyYAML/6.0.4/
+rapidocr,3.10.1,Apache-2.0,,https://pypi.org/project/rapidocr/3.10.1/
+referencing,0.37.0,MIT,,https://github.com/python-jsonschema/referencing
+regex,2026.12.10,Apache-2.0 AND CNRI-Python,,https://pypi.org/project/regex/2026.12.10/
+requests,2.34.2,Apache-2.0,License :: OSI Approved :: Apache Software License,https://github.com/psf/requests
+rich,15.0.0,MIT,License :: OSI Approved :: MIT License,https://pypi.org/project/rich/15.0.0/
+rpds-py,2026.9.1,MIT,,https://github.com/crate-py/rpds
+rtree,1.4.1,MIT,,https://github.com/Toblerity/rtree
+safetensors,0.8.0,License :: OSI Approved :: Apache Software License,License :: OSI Approved :: Apache Software License,https://github.com/huggingface/safetensors
+scipy,1.18.1,"Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers.",License :: OSI Approved :: BSD License,https://pypi.org/project/scipy/1.18.1/
+setuptools,84.2.1,MIT,,https://github.com/pypa/setuptools
+shapely,2.2.0,BSD-3-Clause,,https://github.com/shapely/shapely
+shellingham,1.5.4,ISC License,License :: OSI Approved :: ISC License (ISCL),https://pypi.org/project/shellingham/1.5.4/
+six,1.17.0,MIT,License :: OSI Approved :: MIT License,https://pypi.org/project/six/1.17.0/
+soupsieve,4.1.5,MIT,License :: OSI Approved :: MIT License,https://pypi.org/project/soupsieve/4.1.5/
+sympy,1.14.0,BSD,License :: OSI Approved :: BSD License,https://github.com/sympy/sympy
+tabulate,0.10.0,MIT,,https://pypi.org/project/tabulate/0.10.0/
+tokenizers,0.23.3,License :: OSI Approved :: Apache Software License,License :: OSI Approved :: Apache Software License,https://github.com/huggingface/tokenizers
+tomlkit,0.15.3,MIT,,https://github.com/python-poetry/tomlkit
+torch,2.9.1+cpu,BSD-3-Clause,,https://github.com/pytorch/pytorch
+torchvision,0.24.1+cpu,BSD,,https://pypi.org/project/torchvision/0.24.1/
+tqdm,4.70.1,MPL-2.0 AND MIT,,https://pypi.org/project/tqdm/4.70.1/
+transformers,5.27.1,Apache 2.0 License,,https://pypi.org/project/transformers/5.27.1/
+truststore,0.10.5,MIT,,https://github.com/sethmlarson/truststore
+typer,0.27.3,MIT,,https://github.com/fastapi/typer
+typing_extensions,4.16.0,PSF-2.0,,https://github.com/python/typing_extensions
+typing-inspection,0.4.5,MIT,,https://github.com/pydantic/typing-inspection
+tzdata,2026.6,Apache-2.0,,https://github.com/python/tzdata
+urllib3,2.8.0,MIT,,https://pypi.org/project/urllib3/2.8.0/
+webencodings,0.6.1,License :: OSI Approved :: BSD License,License :: OSI Approved :: BSD License,https://pypi.org/project/webencodings/0.6.1/
+xlrd,2.0.2,BSD,License :: OSI Approved :: BSD License,https://pypi.org/project/xlrd/2.0.2/
+xlsxwriter,3.3.5,BSD-2-Clause,,https://github.com/jmcnamara/XlsxWriter

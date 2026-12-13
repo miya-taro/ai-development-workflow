@@ -1,0 +1,7 @@
+.tools/
+.venv/
+.venv-pdf/
+out/
+__pycache__/
+.pytest_cache/
+*.pyc

@@ -1,0 +1,12 @@
+{
+    "schema":  1,
+    "instructions_block_sha256":  "f74101aee713b213d5157fe12cb9f4b7f657bb6e6aa27e806c804ea2b0ef8611",
+    "files":  {
+                  ".github/agents/design-and-test.agent.md":  "2079fad9bc4e5ea086f5f5c057f391016d7a44142aebb3dcfe06d4c1d1514da6",
+                  ".github/copilot-instructions.md":  "511ffcc98ff579901e00286fe7bde8137590287385eac7cc8c03edd48ac27bde",
+                  ".github/skills/implement-and-test-from-design/LICENSE":  "b8d70c38f7e11dabf93e0656fcc0a0ebd566ea5307f2ffa8a2cff255e42438f5",
+                  ".github/skills/implement-and-test-from-design/SKILL.md":  "cd89934dc5feb963ee3848efea94d37ad0bfba07a6643305660986b6cb6cbac5",
+                  ".github/skills/write-design-from-reference/LICENSE":  "b8d70c38f7e11dabf93e0656fcc0a0ebd566ea5307f2ffa8a2cff255e42438f5",
+                  ".github/skills/write-design-from-reference/SKILL.md":  "769532a2b145ae050d7e0dfa1757ddb3e2269068734c6f4b32d157023e03a22c"
+              }
+}
