@@ -48,7 +48,13 @@ Word・Excelは元ファイルを保管し、PDFへ出力して同じ入口に�
 python scripts/convert_pdf.py path/to/source.pdf docs/references/source.md
 # 本文・表・図・画面画像・スキャンが混在していても同じコマンド。
 python scripts/export_design.py docs/design/design.md out/design-office
+
+# Wordのみ／Excelのみが必要な場合。
+python scripts/export_design.py docs/design/design.md out/design-word --format word
+python scripts/export_design.py docs/design/design.md out/design-excel --format excel
 ```
+
+出力は `--format word`（Wordのみ）、`--format excel`（Excelのみ）、`--format both`（両方）で選べる。省略時は従来どおり両方を生成する。
 
 AIには例えば「関連する参照MDと既存コードを読み、〇〇の追加改修仕様書と詳細設計書をMarkdownで作成。出典と変更点を明記し、不明点は提案・要確認として分ける。作業範囲は資料作成まで」と依頼する。
 

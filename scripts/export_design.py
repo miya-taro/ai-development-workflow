@@ -1,4 +1,4 @@
-"""Render a design Markdown file to a local Word and Excel bundle."""
+"""Render a design Markdown file to Word, Excel, or both locally."""
 
 import argparse
 import json
@@ -25,6 +25,7 @@ from PIL import Image as PillowImage
 
 ROOT = Path(__file__).resolve().parents[1]
 WORD_REFERENCE = ROOT / "templates/design/reference.docx"
+OUTPUT_FORMATS = ("word", "excel", "both")
 DIAGRAM_RENDERER = ROOT / ".tools/mmdr/mmdr.exe"
 MARKDOWN = MarkdownIt("commonmark").enable("table")
 CAPTION = re.compile(r"^(図|表)\s*\d+[\d.-]*\s*[:：]")
@@ -211,7 +212,7 @@ def asset_path(folder: Path, target: str) -> Path:
     return path
 
 
-def stage_source(source: Path, stage: Path, reference: Path) -> None:
+def stage_source(source: Path, stage: Path, reference: Path | None) -> None:
     original = source.read_text(encoding="utf-8-sig")
     lines = original.splitlines(keepends=True)
     replacements = []
@@ -231,8 +232,13 @@ def stage_source(source: Path, stage: Path, reference: Path) -> None:
 
     for start, end, replacement in reversed(replacements):
         lines[start:end] = [replacement]
-    shutil.copyfile(reference, stage / "reference.docx")
-    (stage / "design.qmd").write_text(QUARTO_SETTINGS + "".join(lines), encoding="utf-8")
+    settings = QUARTO_SETTINGS
+    if reference is not None:
+        shutil.copyfile(reference, stage / "reference.docx")
+    else:
+        # Excel-only export needs GFM, not the Word reference document.
+        settings = settings.replace("  docx:\n    reference-doc: reference.docx\n", "")
+    (stage / "design.qmd").write_text(settings + "".join(lines), encoding="utf-8")
 
 
 def plain(node) -> str:
@@ -557,42 +563,61 @@ def write_excel(source: Path, output: Path) -> None:
     book.save(output)
 
 
-def export(source: Path, output: Path, quarto: str, reference: Path) -> None:
+def export(source: Path, output: Path, quarto: str, reference: Path | None,
+           output_format: str = "both") -> None:
+    if output_format not in OUTPUT_FORMATS:
+        raise ValueError(f"出力形式は word・excel・both から選んでください（{output_format}）")
     if output.exists():
         raise FileExistsError(f"出力先には新しいフォルダ名を指定してください（{output}）")
     validate_source(source)
+    include_word = output_format in ("word", "both")
+    include_excel = output_format in ("excel", "both")
+    if include_word:
+        if reference is None:
+            raise ValueError("Word出力には参照文書が必要です。")
+        reference = reference.resolve(strict=True)
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix=".design-export-", dir=output.parent) as temporary:
         work = Path(temporary)
         bundle = work / "bundle"
         bundle.mkdir()
-        stage_source(source, work, reference)
+        stage_source(source, work, reference if include_word else None)
         source_stem = source.stem
-        for target, filename in (("docx", f"{source_stem}.docx"), ("gfm", "excel-source.md")):
+        targets = []
+        if include_word:
+            targets.append(("docx", f"{source_stem}.docx"))
+        if include_excel:
+            targets.append(("gfm", "excel-source.md"))
+        for target, filename in targets:
             subprocess.run(
                 [quarto, "render", "design.qmd", "--to", target, "--no-execute", "--output", filename],
                 cwd=work,
                 check=True,
             )
-        style_word(work / f"{source_stem}.docx", standard_tables=reference == WORD_REFERENCE)
-        shutil.move(work / f"{source_stem}.docx", bundle / f"{source_stem}.docx")
-        write_excel(work / "excel-source.md", bundle / f"{source_stem}.xlsx")
+        if include_word:
+            style_word(work / f"{source_stem}.docx", standard_tables=reference == WORD_REFERENCE)
+            shutil.move(work / f"{source_stem}.docx", bundle / f"{source_stem}.docx")
+        if include_excel:
+            write_excel(work / "excel-source.md", bundle / f"{source_stem}.xlsx")
         bundle.rename(output)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, help="Markdown原本")
-    parser.add_argument("output", type=Path, help="WordとExcelを置く新しいフォルダ")
+    parser.add_argument("output", type=Path, help="生成した文書を置く新しいフォルダ")
+    parser.add_argument("--format", dest="output_format", choices=OUTPUT_FORMATS, default="both",
+                        help="word: Wordのみ / excel: Excelのみ / both: 両方（既定）")
     parser.add_argument("--quarto", default="quarto", help="Quartoの実行ファイル")
-    parser.add_argument("--reference", type=Path, default=WORD_REFERENCE, help="Wordの参照文書")
+    parser.add_argument("--reference", type=Path, default=WORD_REFERENCE, help="Word出力時の参照文書")
     args = parser.parse_args()
     try:
         export(args.source.resolve(strict=True), args.output.resolve(),
-               args.quarto, args.reference.resolve(strict=True))
+               args.quarto, args.reference, output_format=args.output_format)
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"{error}\n")
-    print(f"WordとExcelを生成しました。 {args.output.resolve()}")
+    label = {"word": "Word", "excel": "Excel", "both": "WordとExcel"}[args.output_format]
+    print(f"{label}を生成しました。 {args.output.resolve()}")
 
 
 if __name__ == "__main__":

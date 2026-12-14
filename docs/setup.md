@@ -86,6 +86,8 @@ AI設定だけの配置には、これらを導入する必要はない。
 
 OCRのモデル読込には実行時の空きメモリも必要。今回の確認中にWindowsの1455（ページングファイル／メモリ不足）が一度発生し、同じPDF・同じ設定の単独実行は成功した。発生した回を成功とは扱わず、他の重い処理と並行させず再確認する。セットアップはOSのメモリ設定を変更しない。
 
+2026年12月14日の出力形式選択の追加確認では、このPCのWindowsアプリケーション制御が既存の `.tools/mmdr/mmdr.exe` を拒否した（WinError 4551、Code Integrityイベント3077）。通常の実行権限でも拒否され、Mermaid描画の再確認は未完了。PNG画像を含む原稿ではWordのみ・Excelのみ・両方の実生成を確認し、78件の自動テストも合格した。同じエラーの場合は描画器の実行可否を端末の管理者へ確認する。変換スクリプトは、この制限を回避したり外部描画サービスへ切り替えたりしない。
+
 PHPが起動できずVisual C++ランタイムの不足が表示された場合は、[PHP公式のWindows要件](https://www.php.net/manual/en/install.windows.requirements.php)にあるランタイムを導入して再実行する。
 
 2026年12月13日、このPCで新しい保存先への全ツール・モデルの導入と、Windows PowerShell 5.1での再実行を確認した。ワークフローの自動テスト、各言語の72ケース、Word/Excel出力、文字入りPDF・画像PDFの変換が合格した。Cの確認はWASI上で行っている。
@@ -104,6 +106,8 @@ python scripts/convert_pdf.py path/to/input.pdf docs/references/reference.md
 python scripts/export_design.py templates/design/design.md out/design-v1
 
 ```
+
+Wordのみなら `--format word`、Excelのみなら `--format excel` を付ける。`--format both` または省略で両方を生成する。どの形式でも出力先は新しいフォルダ名にする。Excelのみの出力ではWord参照文書は読み込まない。
 
 標準コマンドはDocling＋RapidOCRを使い、PDFを事前に分類・分割しない。抽出された図と、全ページの原資料画像をMDから相対リンクで参照する。Markdownと同名の `_assets/` フォルダ、`.conversion.json` を一緒に保管する。[出力内容・検証範囲](pdf-conversion.md)
 

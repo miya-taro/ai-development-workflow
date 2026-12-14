@@ -118,9 +118,9 @@ docs/references/source-v1.md と参照先画像、関連する既存コードを
 python scripts/export_design.py docs/design/design.md out/design-v1
 ```
 
-同じMDから `out/design-v1/design.docx` と `out/design-v1/design.xlsx` を生成する。Mermaidはmermaid-rs-rendererでローカルPNGにする。WordはQuarto／Pandoc、ExcelはPythonの出力処理を使う。
+既定では同じMDから `out/design-v1/design.docx` と `out/design-v1/design.xlsx` を生成する。Wordだけなら `--format word`、Excelだけなら `--format excel` を付ける。両方を明示する場合は `--format both`。Mermaidはmermaid-rs-rendererでローカルPNGにする。WordはQuarto／Pandoc、ExcelはQuartoで参照番号等を処理してからPythonで出力する。
 
-生成した両方を開き、表・画像・文字の欠け、改ページ、列幅を確認する。内容の修正はMDへ戻して行い、再出力には `out/design-v2` など新しいフォルダ名を指定する。[書式と対応範囲](../templates/design/STYLE.md)
+選んだ形式の生成物を開き、表・画像・文字の欠け、改ページ、列幅を確認する。内容の修正はMDへ戻して行い、再出力には `out/design-v2` など新しいフォルダ名を指定する。[書式と対応範囲](../templates/design/STYLE.md)
 
 ## 現在の到達点と残る範囲
 

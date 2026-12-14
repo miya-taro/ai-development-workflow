@@ -23,7 +23,7 @@ Wordの `reference.docx` はPandoc由来の参照データを変更したもの�
 
 原本にはYAML設定・Quartoの埋め込み命令・実行用コードフェンス・HTMLを入れない（表内等の `<br>` は可）。変換用設定を原本から持ち込まない。
 
-- `##` の見出しはExcelのシート名になるため、31文字以内で文書内で重複しない名前にします。`/ \ ? * : [ ]` を含む名前、先頭・末尾が `'` の名前、`History` を避けます。[Microsoftのシート名の仕様](https://support.microsoft.com/en-us/excel/rename-a-worksheet)
+- Excel出力を含む場合、`##` の見出しはシート名になるため、31文字以内で文書内で重複しない名前にします。`/ \ ? * : [ ]` を含む名前、先頭・末尾が `'` の名前、`History` を避けます。Wordのみの出力には、このExcelのシート名制約は適用しません。[Microsoftのシート名の仕様](https://support.microsoft.com/en-us/excel/rename-a-worksheet)
 - 表に番号を付けるときは、表の直後に空行を挟み、`: 表の説明 {#tbl-名前}` と書きます。本文から図は `@fig-名前`、表は `@tbl-名前` で参照します。IDは文書内で一意にします。Wordでは参照リンク、Excelでは図表番号の文字として出力されます。[Quartoの相互参照](https://quarto.org/docs/authoring/cross-references.html)
 - MermaidのIDは `%%| label: fig-名前`、図の説明は次の行に `%%| fig-cap: 図の説明` と書きます。
 - `0037` などの識別子は原本に桁まで書きます。このテンプレートのExcel出力では表の値を文字列とします。セルに `|` を書くときは、インラインコードの外で `\|` と書きます。
@@ -42,6 +42,21 @@ WordとExcelの標準書式と、書式を決める際に参照した資料は[�
 . .\env.ps1
 python scripts/export_design.py templates/design/design.md out/design-v1
 ```
+
+出力形式は `--format` で選べます。省略時は従来どおり両方を生成します。
+
+```powershell
+# Wordのみ
+python scripts/export_design.py templates/design/design.md out/design-word --format word
+# Excelのみ
+python scripts/export_design.py templates/design/design.md out/design-excel --format excel
+# 両方（省略時と同じ）
+python scripts/export_design.py templates/design/design.md out/design-both --format both
+```
+
+Wordのみなら `design.docx`、Excelのみなら `design.xlsx` が出力されます。ExcelのみのときはWord参照文書を使用しません。両方の形式とも、参照番号を処理するためQuartoを使います。
+
+2026年12月14日、見出し・表・画面画像・既存のフローPNGを含む原稿で3形式を実生成し、指定した拡張子だけが保存されること、識別子・条件・画像が残ることを確認しました。単独出力と両方出力の本文・書式・画像の部品は一致し、差分は作成日時等の文書プロパティだけでした。形式の選択・既定動作・失敗時の出力保全等は `tests/test_export_formats.py` に含みます。このPCでは既存のMermaid描画器がWindowsの実行制限で拒否され、今回の実生成確認にはPNGを使っています。[実行制限の記録](../../docs/setup.md)
 
 環境構築の詳細と、PDF/OCR・各言語の試験環境をまとめて用意する方法は[セットアップ](../../docs/setup.md)を参照します。
 
