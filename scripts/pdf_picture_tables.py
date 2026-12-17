@@ -76,12 +76,12 @@ def grid_cells(xs, ys, horizontal, vertical):
     return result
 
 
-def ruled_grids(image):
+def ruled_grids(image, *, dark_threshold=205):
     """Find closed, axis-aligned grid regions in an already rendered picture."""
     import cv2
     import numpy as np
 
-    mask = (np.asarray(image.convert("L")) < 205).astype("uint8")
+    mask = (np.asarray(image.convert("L")) < dark_threshold).astype("uint8")
     height, width = mask.shape
     horizontal = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((1, max(22, width//18)), np.uint8))
     vertical = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((max(14, height//24), 1), np.uint8))

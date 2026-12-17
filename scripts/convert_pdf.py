@@ -64,6 +64,7 @@ def save_document(document, source, output, source_sha256, page_count, *, uprigh
     import pypdfium2
     from pdf_picture_tables import recover_picture_tables
     from pdf_refinements import restore_table_tails, move_column_heading
+    from pdf_table_columns import restore_table_columns
 
     rotations = rotations or {}
     changes = restore_table_tails(document, source)
@@ -81,6 +82,8 @@ def save_document(document, source, output, source_sha256, page_count, *, uprigh
             finally:
                 page.close()
     picture_tables = recover_picture_tables(document, source, native_pages, ROOT / ".tools/models")
+    detected_tables = len(document.tables)
+    changes.extend(restore_table_columns(document, source, native_pages))
     assets, manifest = check_destinations(output)
     if sorted(document.pages) != list(range(1, page_count + 1)):
         raise ValueError("Converted page numbers do not match the source PDF")
@@ -162,7 +165,7 @@ def save_document(document, source, output, source_sha256, page_count, *, uprigh
                           "region_orientation_detection": not upright},
                   "refinements": {"version": 1, "changes": changes,
                                   "orientation_audit": orientation_audit or []},
-                  "detected_pictures": len(document.pictures), "detected_tables": len(document.tables),
+                  "detected_pictures": len(document.pictures), "detected_tables": detected_tables,
                   "recovered_picture_tables": sum(map(len, picture_tables.values())),
                   "linked_images": len(linked_images), "assets": files,
                   "limitations": ["Extraction and OCR require review against page images.",
