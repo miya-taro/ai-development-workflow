@@ -196,6 +196,7 @@ def fill_ocr_cells(grid, rows, picture, engine):
 def recover_picture_tables(document, source, native_pages, models):
     """Read confirmed grids and preserve the original picture and text."""
     import pypdfium2 as pdfium
+    from pdf_annotated_tables import recover_annotated_rows
 
     pictures = defaultdict(list)
     existing = defaultdict(list)
@@ -209,6 +210,13 @@ def recover_picture_tables(document, source, native_pages, models):
     if not pictures:
         return recovered
     engine = None
+
+    def get_engine():
+        nonlocal engine
+        if engine is None:
+            engine = make_local_ocr(models)
+        return engine
+
     with pdfium.PdfDocument(source) as pdf:
         for number, regions in pictures.items():
             page = document.pages[number]
@@ -243,10 +251,8 @@ def recover_picture_tables(document, source, native_pages, models):
                                 # Don't OCR graph grids on native pages without evidence of cell text.
                                 if (not enough_text(rows) and ocr_attempts < 3
                                         and (not has_native or sum(any(row) for row in rows) >= 3)):
-                                    if engine is None:
-                                        engine = make_local_ocr(models)
                                     ocr_attempts += 1
-                                    ocr_cells = fill_ocr_cells(grid, rows, crop, engine)
+                                    ocr_cells = fill_ocr_cells(grid, rows, crop, get_engine())
                                 if not enough_text(rows):
                                     continue
                                 record = {"page": number, "kind": "picture_table_recovered",
@@ -255,4 +261,14 @@ def recover_picture_tables(document, source, native_pages, models):
                                           "bbox_top_left": [round(value, 2) for value in box]}
                                 recovered[number].append((markdown_table(rows), record))
                                 existing[number].append(box)
+                if not existing[number]:
+                    boxes = [rectangle(prov.bbox, page.size.height) for prov in regions]
+                    for rows, box in recover_annotated_rows(original, page, boxes, get_engine):
+                        record = {"page": number, "kind": "picture_table_recovered",
+                                  "method": "layer_geometry_visible_ocr", "rows": len(rows)-1,
+                                  "columns": len(rows[0]),
+                                  "ocr_cells": sum(bool(cell) for row in rows[1:] for cell in row
+                                                   if cell != "［取消線のあるセルは原本参照］"),
+                                  "bbox_top_left": [round(value, 2) for value in box]}
+                        recovered[number].append((markdown_table(rows), record))
     return recovered

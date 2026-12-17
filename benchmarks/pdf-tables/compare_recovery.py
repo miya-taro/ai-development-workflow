@@ -20,8 +20,9 @@ def compare_pdf(source, before, after, spec):
     old_md = score.base.page_bodies((before / "reference.md").read_text(encoding="utf-8"))
     new_md = score.base.page_bodies((after / "reference.md").read_text(encoding="utf-8"))
     old_manifest, new_manifest = manifest(before), manifest(after)
+    prior_repairs = old_manifest["refinements"]["changes"]
     repairs = [item for item in new_manifest["refinements"]["changes"]
-               if item["kind"] == "picture_table_recovered"]
+               if item["kind"] == "picture_table_recovered" and item not in prior_repairs]
     repair_pages = {item["page"] for item in repairs}
     # Remove only the recovery block before comparing the original text and image links.
     appendix = "\n\n**画像領域の罫線から復元した表（OCRを含む場合あり・原本と照合）**\n\n"
