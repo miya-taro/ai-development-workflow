@@ -31,14 +31,14 @@ Copilotの設定先と、変換ツールの導入先は独立している。こ�
 
 ```powershell
 .\setup.ps1 -Profile Pdf
-. .\env.ps1
+ai-workflow --help
 ```
 
 `-Profile Pdf` は共通Instructionsの配置も行うため、`-AiOnly` を別に実行する必要はない。
 
 本文・図・画面画像・スキャンが混在するPDFを分類せず扱う標準構成は `Pdf`（省略時も同じ）。`Core` はWord/Excel出力と、OpenDocKitを明示する文字抽出用。`All` は以前の各言語・画面の試験サンプルを確認する任意構成で、資料MD化には不要。
 
-変換ツールのソース・環境を別の作業フォルダへ用意する場合は、`-Profile Pdf -ProjectPath 'C:\Work\my-project'` とする。ソースは案件内の `.ai-workflow/` へコピーするが、Copilot設定はユーザー側だけに配置する。案件の `.github/` へ設定を追加しない。作業開始時は `. .\.ai-workflow\env.ps1` を使う。コピー済みソースの独自編集は上書きせず停止する。
+変換ツールのソース・環境を別の作業フォルダへ用意する場合は、`-Profile Pdf -ProjectPath 'C:\Work\my-project'` とする。ソースは案件内の `.ai-workflow/` へコピーするが、Copilot設定はユーザー側だけに配置する。案件の `.github/` へ設定を追加しない。登録されるコマンドはコピー先の環境を使う。通常は一つのツールフォルダを残し、各案件から共通コマンドを使えばよく、案件ごとのコピーは不要。コピー済みソースの独自編集は上書きせず停止する。
 
 スクリプト起動は端末の実行ポリシーに従う。初回以後の動作確認は `.\setup.ps1 -CheckOnly`。この指定ではCopilot設定を変更しない。
 
@@ -94,16 +94,46 @@ PHPが起動できずVisual C++ランタイムの不足が表示された場合�
 
 AI設定の配置には、別案件への配置、参照リンクの解決、既存設定の保持、再実行、同名ファイル・配置後の変更・ディレクトリ競合の保護を確認する6テストを追加し、すべて合格した。AI設定だけの配置ではツールの取得・導入が発生しないことも確認した。
 
+## どこからでも使えるコマンド
+
+通常のセットアップが成功すると `ai-workflow` を登録する。既に環境を構築してある場合は、更新したツールフォルダで次だけを実行する。ツールの取得やCopilot設定の変更は行わない。
+
+```powershell
+.\setup.ps1 -CommandsOnly
+```
+
+登録先は `%LOCALAPPDATA%\ai-development-workflow\bin\ai-workflow.cmd`。このフォルダだけをユーザーPATHの末尾に追加し、ユーザー環境変数 `AI_DEVELOPMENT_WORKFLOW_HOME` にツールフォルダを記録する。管理者権限は不要で、システムPATHや既存Pythonの設定は変更しない。専用Python・Quarto等のPATHは変換プロセス内だけで設定する。追加ライブラリの導入はない。
+
+セットアップしたPowerShellではすぐ使える。他に開いているターミナルはアプリ自体を終了して開き直す。VS Code内の端末ならVS Codeも開き直す。認識されない場合は `Get-Command ai-workflow` で確認し、ツールフォルダで登録を再実行する。
+
+コマンドは一つのツールフォルダを参照するため、そのフォルダと専用環境を残す。別の案件に持ち込む必要はない。別の設置先で登録を更新すると、以後はその環境を使う。移動は仮想環境のコピーではなく、新しい場所でセットアップして行う。
+
+登録だけを解除する場合は、登録に使ったツールフォルダで次を実行する。
+
+```powershell
+.\setup.ps1 -RemoveCommands
+```
+
+自分で追加したPATHや他のコマンドを残し、この登録が追加したPATHと専用変数だけを戻す。コマンド自体を独自編集している場合は停止する。ツール・モデル・Copilot設定は削除しない。`-CommandsOnly` と `-RemoveCommands` はそれぞれ単独で使い、`-AiOnly` と `-CheckOnly` はコマンド登録を変更しない。
+
+従来の `env.ps1` はスクリプトを直接実行する開発用として残している。読み込むとそのターミナルのPython等が切り替わるが、通常の `ai-workflow` コマンドには必要ない。
+
+2026年12月17日、コマンド登録・再登録・解除時のPATH保持、競合・独自編集の保護、登録失敗時の復元、子プロセスだけの環境切替を含む94件の自動テストを確認した。実際のユーザー登録後、別の作業フォルダから日本語・空白・`&`・`!` を含むパスでPDF変換とWordのみ・Excelのみ・両方の出力を実行し、重要値・画像・出力形式を確認した。ツールフォルダの外からのExcel出力も成功し、通常の `python` の参照先は登録・変換の前後で一致した。この確認は既存環境へのコマンド追加であり、全ツールの新規導入はやり直していない。Mermaidの再描画は前述のWindows実行制限により未確認で、Office出力には既存PNGを使用した。
+
 ## 普段の使い方
 
-新しいPowerShellターミナルでは、最初に `. .\env.ps1` を実行する。そのターミナルで、このプロジェクトのPython・Quarto・追加ツールが優先される。
+セットアップ後は、資料のある任意のフォルダから実行する。相対パスは今いるフォルダを基準にする。空白のあるパスは引用符で囲む。`env.ps1` の実行は不要。
 
 ```powershell
 # 本文・表・図・画面画像・スキャンが混在するPDF → Markdown＋画像
-python scripts/convert_pdf.py path/to/input.pdf docs/references/reference.md
+ai-workflow pdf "受領資料/入力.pdf" "docs/references/reference.md"
 
 # 設計書Markdown → Word・Excel
-python scripts/export_design.py templates/design/design.md out/design-v1
+ai-workflow export "docs/design/design.md" "out/design-v1"
+
+# 各コマンドのオプション
+ai-workflow pdf --help
+ai-workflow export --help
 
 ```
 

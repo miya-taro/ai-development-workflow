@@ -16,15 +16,17 @@ Windows x64・PowerShell 5.1以降。図・Word/Excelの書式にはWindowsの�
 # PDF/OCR・Word/Excel出力環境とCopilotの共通設定を一度用意する。
 .\setup.ps1 -Profile Pdf
 
-# 新しいターミナルで作業を始めるとき。
-. .\env.ps1
+# 以後は資料のあるフォルダから実行できる。
+ai-workflow --help
 ```
 
 共通Instructionsは `%USERPROFILE%\.copilot\copilot-instructions.md` に配置する。既存の個人設定を残し、管理ブロックだけを追加・更新する。独自SkillやAgentは追加しない。[設定範囲と導入手順](docs/setup.md)
 
 `-AiOnly` の別実行は不要。VS Codeと会社契約のGitHub Copilotは別途利用できる状態にしておく。スクリプトでは導入しない。
 
-標準は `Pdf`。本文・表・図・画面画像・スキャンページが混在するPDFを同じ入口で扱う。`Core` は文書出力と、明示的に指定するOpenDocKitの文字抽出だけの構成。`All` は以前の自動試験検証用の任意構成。ソフトウェアは指定したツールフォルダの `.tools/` と専用仮想環境に導入し、グローバルのインストールや永続PATHは変更しない。管理外の同名環境は上書きせず停止する。
+標準は `Pdf`。本文・表・図・画面画像・スキャンページが混在するPDFを同じ入口で扱う。`Core` は文書出力と、明示的に指定するOpenDocKitの文字抽出だけの構成。`All` は以前の自動試験検証用の任意構成。ソフトウェアは指定したツールフォルダの `.tools/` と専用仮想環境に導入する。ユーザーPATHに起動コマンド用フォルダを1か所追加し、専用変数 `AI_DEVELOPMENT_WORKFLOW_HOME` にツールの場所を登録する。システムPATHや既存のPythonは変更しない。管理外の同名環境・コマンドは上書きせず停止する。
+
+既にセットアップ済みなら、更新したこのフォルダで `.\setup.ps1 -CommandsOnly` を一度実行すればコマンドを登録できる。追加パッケージの導入はない。普段の変換に `env.ps1` は不要。既に開いている別のターミナルでは、ターミナルアプリを開き直してから使う。ツールフォルダは削除・移動せず残す。[登録解除と設定範囲](docs/setup.md#どこからでも使えるコマンド)
 
 # 資料を使った作業の流れ
 
@@ -45,13 +47,13 @@ Word・Excelは元ファイルを保管し、PDFへ出力して同じ入口に�
 
 ```powershell
 # 参照用MDは案件の資料保存先へ置く。out/は提出用の生成物に使う。
-python scripts/convert_pdf.py path/to/source.pdf docs/references/source.md
+ai-workflow pdf path/to/source.pdf docs/references/source.md
 # 本文・表・図・画面画像・スキャンが混在していても同じコマンド。
-python scripts/export_design.py docs/design/design.md out/design-office
+ai-workflow export docs/design/design.md out/design-office
 
 # Wordのみ／Excelのみが必要な場合。
-python scripts/export_design.py docs/design/design.md out/design-word --format word
-python scripts/export_design.py docs/design/design.md out/design-excel --format excel
+ai-workflow export docs/design/design.md out/design-word --format word
+ai-workflow export docs/design/design.md out/design-excel --format excel
 ```
 
 出力は `--format word`（Wordのみ）、`--format excel`（Excelのみ）、`--format both`（両方）で選べる。省略時は従来どおり両方を生成する。
@@ -94,7 +96,7 @@ AIには例えば「関連する参照MDと既存コードを読み、〇〇の�
 
 以前の広い範囲の開発フローはサンプルで実行確認済み。現在の目標は資料MD化によるAIフレンドリーな環境構築であり、試験実施はTBD。CはこのPCではWASIで確認した整数計算であり、OS・機器依存の動作は対象環境の試験が必要。Mermaidは確認済み記法に限定する。外部API・DB・機器を含む結合試験やGitLab CI、設計書のない既存コードの解析・大規模な影響調査の自動化は、今後の拡張対象として区別する。
 
-構築済みの動作確認は `.\setup.ps1 -CheckOnly`。会社の非公開情報を使わず、架空の資料とコードで検証している。
+構築済みの動作確認は `ai-workflow check`。会社の非公開情報を使わず、架空の資料とコードで検証している。
 
 # ライセンス
 

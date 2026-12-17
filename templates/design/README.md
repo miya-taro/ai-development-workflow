@@ -33,25 +33,24 @@ WordとExcelの標準書式と、書式を決める際に参照した資料は[�
 
 ## WordとExcelを生成する
 
-リポジトリのルートから実行します。見出し・本文・表・ローカル画像と、上記Mermaid記法を同じ原本から出力します。検証環境はQuarto 1.11.9、Python 3.12、mermaid-rs-renderer 0.3.1です。
+初回のセットアップはツールフォルダで実行します。以後は原稿のある任意のフォルダで `ai-workflow export` を使えます。以下の相対パスはリポジトリのルートでの例です。見出し・本文・表・ローカル画像と、上記Mermaid記法を同じ原本から出力します。検証環境はQuarto 1.11.9、Python 3.12、mermaid-rs-renderer 0.3.1です。
 
 以前のEdge経由の描画は不採用とし、変換スクリプトが先にPNGを生成してからQuartoへ渡す方式に変更しました。[固定版・ライセンス・通信経路の確認](../../docs/local-tools-review.md)
 
 ```powershell
 .\setup.ps1 -Profile Core
-. .\env.ps1
-python scripts/export_design.py templates/design/design.md out/design-v1
+ai-workflow export templates/design/design.md out/design-v1
 ```
 
 出力形式は `--format` で選べます。省略時は従来どおり両方を生成します。
 
 ```powershell
 # Wordのみ
-python scripts/export_design.py templates/design/design.md out/design-word --format word
+ai-workflow export templates/design/design.md out/design-word --format word
 # Excelのみ
-python scripts/export_design.py templates/design/design.md out/design-excel --format excel
+ai-workflow export templates/design/design.md out/design-excel --format excel
 # 両方（省略時と同じ）
-python scripts/export_design.py templates/design/design.md out/design-both --format both
+ai-workflow export templates/design/design.md out/design-both --format both
 ```
 
 Wordのみなら `design.docx`、Excelのみなら `design.xlsx` が出力されます。ExcelのみのときはWord参照文書を使用しません。両方の形式とも、参照番号を処理するためQuartoを使います。

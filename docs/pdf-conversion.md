@@ -8,8 +8,7 @@
 
 ```powershell
 .\setup.ps1 -Profile Pdf
-. .\env.ps1
-python scripts/convert_pdf.py path/to/source.pdf docs/references/source.md
+ai-workflow pdf path/to/source.pdf docs/references/source.md
 ```
 
 既存の固定版Docling＋RapidOCRを標準にした。Pythonパッケージやモデルは今回追加していない。OCR・図の描画で外部AIサービスを呼ばない。

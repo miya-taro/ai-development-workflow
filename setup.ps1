@@ -1,7 +1,7 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-Prepare the local workflow. No administrator access or global PATH changes.
+Prepare the local workflow and register a per-user command. No administrator access.
 .EXAMPLE
 .\setup.ps1 -Profile All
 .EXAMPLE
@@ -14,6 +14,8 @@ param(
     [string]$CopilotHome = (Join-Path ([Environment]::GetFolderPath('UserProfile')) '.copilot'),
     [string]$ProjectPath,
     [switch]$AiOnly,
+    [switch]$CommandsOnly,
+    [switch]$RemoveCommands,
     [ValidateSet('native', 'wasi')][string]$CTarget = 'wasi'
 )
 $ErrorActionPreference = 'Stop'
@@ -22,6 +24,33 @@ if ([Environment]::OSVersion.Platform -ne 'Win32NT' -or -not [Environment]::Is64
     throw 'This setup supports Windows x64. See docs/setup.md.'
 }
 $root = $PSScriptRoot
+function Update-WorkflowCommand([switch]$Remove) {
+    $commandPython = Join-Path $root '.venv/Scripts/python.exe'
+    if (-not (Test-Path -LiteralPath $commandPython)) { throw 'Run .\setup.ps1 first.' }
+    $commandArgs = @('-I', '-B', '-X', 'utf8', (Join-Path $root 'scripts/install_commands.py'))
+    if ($Remove) { $commandArgs += '--uninstall' }
+    & $commandPython @commandArgs
+    if ($LASTEXITCODE -ne 0) { throw 'Command registration failed.' }
+    $commandBin = Join-Path $env:LOCALAPPDATA 'ai-development-workflow/bin'
+    $userCommandHome = [Environment]::GetEnvironmentVariable('AI_DEVELOPMENT_WORKFLOW_HOME', 'User')
+    [Environment]::SetEnvironmentVariable('AI_DEVELOPMENT_WORKFLOW_HOME', $userCommandHome, 'Process')
+    $entries = @($env:Path -split ';')
+    if ($Remove) {
+        $userEntries = @([Environment]::GetEnvironmentVariable('Path', 'User') -split ';')
+        if ($userEntries -notcontains $commandBin) {
+            $env:Path = ($entries | Where-Object { $_ -ne $commandBin }) -join ';'
+        }
+    } elseif ($entries -notcontains $commandBin) {
+        $env:Path += ';' + $commandBin
+    }
+}
+if ($CommandsOnly -or $RemoveCommands) {
+    if (($CommandsOnly -and $RemoveCommands) -or $CheckOnly -or $AiOnly -or $ProjectPath -or
+        $PSBoundParameters.ContainsKey('CopilotHome') -or $PSBoundParameters.ContainsKey('Profile') -or
+        $PSBoundParameters.ContainsKey('CTarget')) { throw 'Use -CommandsOnly or -RemoveCommands on its own.' }
+    Update-WorkflowCommand -Remove:$RemoveCommands
+    return
+}
 if ($CheckOnly -and ($AiOnly -or $ProjectPath -or $PSBoundParameters.ContainsKey('CopilotHome'))) { throw '-CheckOnly cannot be combined with configuration or copy destinations.' }
 if ($AiOnly -and $ProjectPath) { throw 'Copilot settings are user-scoped. Use -AiOnly with optional -CopilotHome, without -ProjectPath.' }
 if (-not $ProjectPath) { $ProjectPath = $root }
@@ -92,6 +121,7 @@ try {
         & $python -B (Join-Path $root 'scripts/setup_environment.py') --profile $Profile.ToLowerInvariant() --c-target $CTarget
     }
     if ($LASTEXITCODE -ne 0) { throw "Setup/check failed (exit $LASTEXITCODE). See .tools/checks/." }
+    if (-not $CheckOnly) { Update-WorkflowCommand }
 } catch {
     Write-Error $_
     exit 1

@@ -62,11 +62,10 @@ VS Codeと会社契約のGitHub Copilotは、別途利用できる状態にし�
 
 ### 2. PDFを参照用MDへ変換する
 
-新しいPowerShellターミナルでは、ツールフォルダで最初に環境を読み込む。以下のパスは例で、案件が別フォルダならその絶対パスを指定する。
+セットアップ後は、資料のあるフォルダから実行できる。`env.ps1` やツールフォルダへの移動は不要。以下の相対パスは、今いる案件フォルダを基準にする。
 
 ```powershell
-. .\env.ps1
-python scripts/convert_pdf.py path/to/source-v1.pdf docs/references/source-v1.md
+ai-workflow pdf path/to/source-v1.pdf docs/references/source-v1.md
 ```
 
 文字のあるPDF、スキャン、表・画面画像が混在するPDFも同じコマンドを使う。利用者が種類ごとに分類・分割する必要はない。
@@ -115,7 +114,7 @@ docs/references/source-v1.md と参照先画像、関連する既存コードを
 ### 6. 必要ならWord・Excelを生成する
 
 ```powershell
-python scripts/export_design.py docs/design/design.md out/design-v1
+ai-workflow export docs/design/design.md out/design-v1
 ```
 
 既定では同じMDから `out/design-v1/design.docx` と `out/design-v1/design.xlsx` を生成する。Wordだけなら `--format word`、Excelだけなら `--format excel` を付ける。両方を明示する場合は `--format both`。Mermaidはmermaid-rs-rendererでローカルPNGにする。WordはQuarto／Pandoc、ExcelはQuartoで参照番号等を処理してからPythonで出力する。
