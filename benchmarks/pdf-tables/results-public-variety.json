@@ -1,0 +1,193 @@
+{
+  "date": "2026-12-17",
+  "documents": {
+    "population": {
+      "source_sha256": "fda74de049eb5b05862eac99765116bc1b4f8186e73d14408d0929cdd00f4755",
+      "page_count": 4,
+      "versions": {"docling-slim": "2.158.0", "docling-core": "2.110.0", "docling-ibm-models": "4.0.5", "rapidocr": "3.10.1"},
+      "elapsed_seconds": 120.312,
+      "peak_process_tree_rss_mib": 1824.0,
+      "source_unchanged": true,
+      "page_images_ok": true,
+      "source_url": "https://www.stat.go.jp/data/jinsui/pdf/202412.pdf",
+      "pages_with_tables": 3,
+      "same_table_count_pages": 3,
+      "no_table_output_pages": 0,
+      "controls_any_table": 0,
+      "controls_tested": 0,
+      "associations_matched": 0,
+      "associations_tested": 8,
+      "selected_pages": [
+        {"page": 1, "expected_tables": 1, "markdown_tables": 1, "picture_references": 0, "associations_matched": 0, "associations_tested": 3, "missed_check_indices": [1, 2, 3]},
+        {"page": 2, "expected_tables": 1, "markdown_tables": 1, "picture_references": 0, "associations_matched": 0, "associations_tested": 3, "missed_check_indices": [1, 2, 3]},
+        {"page": 3, "expected_tables": 1, "markdown_tables": 1, "picture_references": 0, "associations_matched": 0, "associations_tested": 2, "missed_check_indices": [1, 2]}
+      ]
+    },
+    "relays": {
+      "source_sha256": "eb61145c6c5596346387f26674d2bcf69f082975430b1c3e52de70d99eff6a8c",
+      "page_count": 18,
+      "versions": {"docling-slim": "2.158.0", "docling-core": "2.110.0", "docling-ibm-models": "4.0.5", "rapidocr": "3.10.1"},
+      "elapsed_seconds": 172.453,
+      "peak_process_tree_rss_mib": 2382.8,
+      "source_unchanged": true,
+      "page_images_ok": true,
+      "source_url": "https://omronfs.omron.com/ja_JP/ecb/products/pdf/ry_information.pdf",
+      "pages_with_tables": 3,
+      "same_table_count_pages": 2,
+      "no_table_output_pages": 0,
+      "controls_any_table": 0,
+      "controls_tested": 0,
+      "associations_matched": 3,
+      "associations_tested": 9,
+      "selected_pages": [
+        {"page": 1, "expected_tables": 1, "markdown_tables": 1, "picture_references": 0, "associations_matched": 0, "associations_tested": 3, "missed_check_indices": [1, 2, 3]},
+        {"page": 12, "expected_tables": 1, "markdown_tables": 1, "picture_references": 0, "associations_matched": 0, "associations_tested": 3, "missed_check_indices": [1, 2, 3]},
+        {"page": 14, "expected_tables": 3, "markdown_tables": 1, "picture_references": 0, "associations_matched": 3, "associations_tested": 3, "missed_check_indices": []}
+      ]
+    },
+    "forms": {
+      "source_sha256": "6fd8b92a28afbbbb3365a3711047ed223cd91962ee354cc4b3c6eb493867baa2",
+      "page_count": 30,
+      "versions": {"docling-slim": "2.158.0", "docling-core": "2.110.0", "docling-ibm-models": "4.0.5", "rapidocr": "3.10.1"},
+      "elapsed_seconds": 186.047,
+      "peak_process_tree_rss_mib": 2885.1,
+      "source_unchanged": true,
+      "page_images_ok": true,
+      "source_url": "https://www.jica.go.jp/about/announce/manual/guideline/consultant/__icsFiles/afieldfile/2025/09/02/1201071_02.pdf",
+      "pages_with_tables": 4,
+      "same_table_count_pages": 2,
+      "no_table_output_pages": 2,
+      "controls_any_table": 0,
+      "controls_tested": 0,
+      "associations_matched": 0,
+      "associations_tested": 5,
+      "selected_pages": [
+        {"page": 2, "expected_tables": 1, "markdown_tables": 1, "picture_references": 0, "associations_matched": 0, "associations_tested": 2, "missed_check_indices": [1, 2]},
+        {"page": 13, "expected_tables": 1, "markdown_tables": 0, "picture_references": 1, "associations_matched": 0, "associations_tested": 1, "missed_check_indices": [1]},
+        {"page": 29, "expected_tables": 1, "markdown_tables": 0, "picture_references": 1, "associations_matched": 0, "associations_tested": 0, "missed_check_indices": []},
+        {"page": 30, "expected_tables": 1, "markdown_tables": 1, "picture_references": 1, "associations_matched": 0, "associations_tested": 2, "missed_check_indices": [1, 2]}
+      ]
+    },
+    "census": {
+      "source_sha256": "c6a45cf6c2b43065efd2e0789a75b81b4673880516b6f217ef9e2e2561fca083",
+      "page_count": 9,
+      "versions": {"docling-slim": "2.158.0", "docling-core": "2.110.0", "docling-ibm-models": "4.0.5", "rapidocr": "3.10.1"},
+      "elapsed_seconds": 171.984,
+      "peak_process_tree_rss_mib": 2611.1,
+      "source_unchanged": true,
+      "page_images_ok": true,
+      "source_url": "https://www2.census.gov/library/publications/decennial/1950/population-volume-1/vol-01-06.pdf",
+      "pages_with_tables": 4,
+      "same_table_count_pages": 4,
+      "no_table_output_pages": 0,
+      "controls_any_table": 0,
+      "controls_tested": 1,
+      "associations_matched": 0,
+      "associations_tested": 5,
+      "selected_pages": [
+        {"page": 2, "expected_tables": 0, "markdown_tables": 0, "picture_references": 1, "associations_matched": 0, "associations_tested": 0, "missed_check_indices": []},
+        {"page": 3, "expected_tables": 2, "markdown_tables": 2, "picture_references": 0, "associations_matched": 0, "associations_tested": 3, "missed_check_indices": [1, 2, 3]},
+        {"page": 4, "expected_tables": 1, "markdown_tables": 1, "picture_references": 0, "associations_matched": 0, "associations_tested": 2, "missed_check_indices": [1, 2]},
+        {"page": 6, "expected_tables": 1, "markdown_tables": 1, "picture_references": 0, "associations_matched": 0, "associations_tested": 0, "missed_check_indices": []},
+        {"page": 7, "expected_tables": 3, "markdown_tables": 3, "picture_references": 0, "associations_matched": 0, "associations_tested": 0, "missed_check_indices": []}
+      ]
+    },
+    "tax": {
+      "source_sha256": "a6f05146c0a26d3d2d3158bdfe7c3624c437bca524f88fbc1a3f1e9210b0d2f3",
+      "page_count": 22,
+      "versions": {"docling-slim": "2.158.0", "docling-core": "2.110.0", "docling-ibm-models": "4.0.5", "rapidocr": "3.10.1"},
+      "elapsed_seconds": 93.734,
+      "peak_process_tree_rss_mib": 2563.4,
+      "source_unchanged": true,
+      "page_images_ok": true,
+      "source_url": "https://www.nta.go.jp/publication/pamph/hojin/aramashi2024/pdf/01-05.pdf",
+      "pages_with_tables": 4,
+      "same_table_count_pages": 1,
+      "no_table_output_pages": 3,
+      "controls_any_table": 0,
+      "controls_tested": 1,
+      "associations_matched": 2,
+      "associations_tested": 11,
+      "selected_pages": [
+        {"page": 4, "expected_tables": 1, "markdown_tables": 1, "picture_references": 0, "associations_matched": 2, "associations_tested": 3, "missed_check_indices": [3]},
+        {"page": 7, "expected_tables": 1, "markdown_tables": 0, "picture_references": 1, "associations_matched": 0, "associations_tested": 3, "missed_check_indices": [1, 2, 3]},
+        {"page": 10, "expected_tables": 1, "markdown_tables": 0, "picture_references": 3, "associations_matched": 0, "associations_tested": 3, "missed_check_indices": [1, 2, 3]},
+        {"page": 17, "expected_tables": 2, "markdown_tables": 0, "picture_references": 1, "associations_matched": 0, "associations_tested": 2, "missed_check_indices": [1, 2]},
+        {"page": 21, "expected_tables": 0, "markdown_tables": 0, "picture_references": 2, "associations_matched": 0, "associations_tested": 0, "missed_check_indices": []}
+      ]
+    },
+    "emissions": {
+      "source_sha256": "7e9d3cc9650a10643439e5739e395057ae2dfc732295f144027016827001bf26",
+      "page_count": 28,
+      "versions": {"docling-slim": "2.158.0", "docling-core": "2.110.0", "docling-ibm-models": "4.0.5", "rapidocr": "3.10.1"},
+      "elapsed_seconds": 239.234,
+      "peak_process_tree_rss_mib": 2823.8,
+      "source_unchanged": true,
+      "page_images_ok": true,
+      "source_url": "https://www.env.go.jp/content/000310279.pdf",
+      "pages_with_tables": 4,
+      "same_table_count_pages": 3,
+      "no_table_output_pages": 0,
+      "controls_any_table": 0,
+      "controls_tested": 1,
+      "associations_matched": 9,
+      "associations_tested": 10,
+      "selected_pages": [
+        {"page": 3, "expected_tables": 1, "markdown_tables": 1, "picture_references": 1, "associations_matched": 2, "associations_tested": 3, "missed_check_indices": [1]},
+        {"page": 4, "expected_tables": 3, "markdown_tables": 2, "picture_references": 0, "associations_matched": 0, "associations_tested": 0, "missed_check_indices": []},
+        {"page": 17, "expected_tables": 0, "markdown_tables": 0, "picture_references": 1, "associations_matched": 0, "associations_tested": 0, "missed_check_indices": []},
+        {"page": 18, "expected_tables": 3, "markdown_tables": 3, "picture_references": 3, "associations_matched": 3, "associations_tested": 3, "missed_check_indices": []},
+        {"page": 19, "expected_tables": 4, "markdown_tables": 4, "picture_references": 4, "associations_matched": 4, "associations_tested": 4, "missed_check_indices": []}
+      ]
+    },
+    "chip": {
+      "source_sha256": "5a6a5aeecc79a2d4bf4e15aae681e0f99cb13b54d6524be253a6844c898eeb0d",
+      "page_count": 41,
+      "versions": {"docling-slim": "2.158.0", "docling-core": "2.110.0", "docling-ibm-models": "4.0.5", "rapidocr": "3.10.1"},
+      "elapsed_seconds": 232.688,
+      "peak_process_tree_rss_mib": 3339.2,
+      "source_unchanged": true,
+      "page_images_ok": true,
+      "source_url": "https://www.ti.com/lit/ds/symlink/sn74hc595.pdf",
+      "pages_with_tables": 4,
+      "same_table_count_pages": 4,
+      "no_table_output_pages": 0,
+      "controls_any_table": 0,
+      "controls_tested": 2,
+      "associations_matched": 7,
+      "associations_tested": 7,
+      "selected_pages": [
+        {"page": 3, "expected_tables": 1, "markdown_tables": 1, "picture_references": 3, "associations_matched": 4, "associations_tested": 4, "missed_check_indices": []},
+        {"page": 4, "expected_tables": 3, "markdown_tables": 3, "picture_references": 1, "associations_matched": 2, "associations_tested": 2, "missed_check_indices": []},
+        {"page": 7, "expected_tables": 0, "markdown_tables": 0, "picture_references": 2, "associations_matched": 0, "associations_tested": 0, "missed_check_indices": []},
+        {"page": 8, "expected_tables": 2, "markdown_tables": 2, "picture_references": 1, "associations_matched": 1, "associations_tested": 1, "missed_check_indices": []},
+        {"page": 9, "expected_tables": 0, "markdown_tables": 0, "picture_references": 2, "associations_matched": 0, "associations_tested": 0, "missed_check_indices": []},
+        {"page": 20, "expected_tables": 1, "markdown_tables": 1, "picture_references": 3, "associations_matched": 0, "associations_tested": 0, "missed_check_indices": []}
+      ]
+    },
+    "image_only": {
+      "source_sha256": "3d6d3c775d0eed6f2746d012330dcf83f94a3a3c1e07b37540fb1a68c7df306b",
+      "page_count": 4,
+      "versions": {"docling-slim": "2.158.0", "docling-core": "2.110.0", "docling-ibm-models": "4.0.5", "rapidocr": "3.10.1"},
+      "elapsed_seconds": 212.734,
+      "peak_process_tree_rss_mib": 2214.6,
+      "source_unchanged": true,
+      "page_images_ok": true,
+      "derived_from": [["census", 3], ["census", 4], ["emissions", 3], ["tax", 7]],
+      "dpi": 150,
+      "pages_with_tables": 4,
+      "same_table_count_pages": 3,
+      "no_table_output_pages": 1,
+      "controls_any_table": 0,
+      "controls_tested": 0,
+      "associations_matched": 1,
+      "associations_tested": 11,
+      "selected_pages": [
+        {"page": 1, "expected_tables": 2, "markdown_tables": 2, "picture_references": 0, "associations_matched": 0, "associations_tested": 3, "missed_check_indices": [1, 2, 3]},
+        {"page": 2, "expected_tables": 1, "markdown_tables": 1, "picture_references": 0, "associations_matched": 0, "associations_tested": 2, "missed_check_indices": [1, 2]},
+        {"page": 3, "expected_tables": 1, "markdown_tables": 1, "picture_references": 1, "associations_matched": 1, "associations_tested": 3, "missed_check_indices": [2, 3]},
+        {"page": 4, "expected_tables": 1, "markdown_tables": 0, "picture_references": 1, "associations_matched": 0, "associations_tested": 3, "missed_check_indices": [1, 2, 3]}
+      ]
+    }
+  }
+}

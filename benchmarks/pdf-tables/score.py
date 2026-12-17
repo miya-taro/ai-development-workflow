@@ -12,7 +12,7 @@ base = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(base)
 
 
-def tables(markdown):
+def tables(markdown, *, normalize_cells=True):
     groups = []
     current = row = None
     for token in MarkdownIt('commonmark').enable('table').parse(markdown):
@@ -25,7 +25,8 @@ def tables(markdown):
             row = []
             current.append(row)
         elif current is not None and token.type == 'inline':
-            row.append(base.normalize(base.plain_text(token.content)))
+            text = base.plain_text(token.content)
+            row.append(base.normalize(text) if normalize_cells else text)
     return groups
 
 
