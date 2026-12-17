@@ -1,0 +1,628 @@
+{
+  "schema": 1,
+  "date": "2026-12-17",
+  "kind": "observed_benchmark_results",
+  "runs": [
+    {
+      "name": "controlled_18",
+      "page_count": 18,
+      "source_sha256": "cad14c4a89231d2ae7e9a7472b0b025aea01522979cea9c8becb781ac92cda3b",
+      "status": "converted",
+      "elapsed_seconds": 108.266,
+      "peak_process_tree_rss_mib": 2727.1,
+      "source_unchanged": true,
+      "versions": {
+        "docling-slim": "2.158.0",
+        "docling-core": "2.110.0",
+        "docling-ibm-models": "4.0.5",
+        "rapidocr": "3.10.1"
+      },
+      "quality_pass_for_selected_checks": false,
+      "asset_checks": {
+        "page_sections": 18,
+        "page_count": 18,
+        "all_page_sections_present": true,
+        "valid_image_references": 19,
+        "page_images": 18,
+        "figure_image_references": 0,
+        "detected_pictures": 0,
+        "detected_tables": 19,
+        "all_asset_hashes_match": true,
+        "page_warnings": []
+      },
+      "totals": {
+        "cells_matched": 707,
+        "cells_total": 720,
+        "rows_matched": 131,
+        "rows_total": 144,
+        "critical_matched": 54,
+        "critical_total": 54
+      },
+      "cases": [
+        {
+          "page": 1,
+          "case": "plain",
+          "markdown_tables": 1,
+          "expected_tables": 1,
+          "picture_references": 0,
+          "cells_matched": 40,
+          "cells_total": 40,
+          "rows_matched": 8,
+          "rows_total": 8
+        },
+        {
+          "page": 2,
+          "case": "blue_corner",
+          "markdown_tables": 1,
+          "expected_tables": 1,
+          "picture_references": 0,
+          "cells_matched": 40,
+          "cells_total": 40,
+          "rows_matched": 8,
+          "rows_total": 8
+        },
+        {
+          "page": 3,
+          "case": "blue_header",
+          "markdown_tables": 1,
+          "expected_tables": 1,
+          "picture_references": 0,
+          "cells_matched": 40,
+          "cells_total": 40,
+          "rows_matched": 8,
+          "rows_total": 8
+        },
+        {
+          "page": 4,
+          "case": "blue_side_band",
+          "markdown_tables": 1,
+          "expected_tables": 1,
+          "picture_references": 0,
+          "cells_matched": 40,
+          "cells_total": 40,
+          "rows_matched": 8,
+          "rows_total": 8
+        },
+        {
+          "page": 5,
+          "case": "blue_frame",
+          "markdown_tables": 1,
+          "expected_tables": 1,
+          "picture_references": 0,
+          "cells_matched": 40,
+          "cells_total": 40,
+          "rows_matched": 8,
+          "rows_total": 8
+        },
+        {
+          "page": 6,
+          "case": "zebra",
+          "markdown_tables": 1,
+          "expected_tables": 1,
+          "picture_references": 0,
+          "cells_matched": 40,
+          "cells_total": 40,
+          "rows_matched": 8,
+          "rows_total": 8
+        },
+        {
+          "page": 7,
+          "case": "borderless",
+          "markdown_tables": 1,
+          "expected_tables": 1,
+          "picture_references": 0,
+          "cells_matched": 40,
+          "cells_total": 40,
+          "rows_matched": 8,
+          "rows_total": 8
+        },
+        {
+          "page": 8,
+          "case": "merged_header",
+          "markdown_tables": 1,
+          "expected_tables": 1,
+          "picture_references": 0,
+          "cells_matched": 40,
+          "cells_total": 40,
+          "rows_matched": 8,
+          "rows_total": 8
+        },
+        {
+          "page": 9,
+          "case": "small_font",
+          "markdown_tables": 1,
+          "expected_tables": 1,
+          "picture_references": 0,
+          "cells_matched": 40,
+          "cells_total": 40,
+          "rows_matched": 8,
+          "rows_total": 8
+        },
+        {
+          "page": 10,
+          "case": "two_tables",
+          "markdown_tables": 2,
+          "expected_tables": 2,
+          "picture_references": 0,
+          "cells_matched": 40,
+          "cells_total": 40,
+          "rows_matched": 8,
+          "rows_total": 8
+        },
+        {
+          "page": 11,
+          "case": "image_table_150",
+          "markdown_tables": 1,
+          "expected_tables": 1,
+          "picture_references": 0,
+          "cells_matched": 38,
+          "cells_total": 40,
+          "rows_matched": 6,
+          "rows_total": 8
+        },
+        {
+          "page": 12,
+          "case": "image_table_blue_150",
+          "markdown_tables": 1,
+          "expected_tables": 1,
+          "picture_references": 0,
+          "cells_matched": 38,
+          "cells_total": 40,
+          "rows_matched": 6,
+          "rows_total": 8
+        },
+        {
+          "page": 13,
+          "case": "image_table_95",
+          "markdown_tables": 1,
+          "expected_tables": 1,
+          "picture_references": 0,
+          "cells_matched": 38,
+          "cells_total": 40,
+          "rows_matched": 6,
+          "rows_total": 8
+        },
+        {
+          "page": 14,
+          "case": "scan_150",
+          "markdown_tables": 1,
+          "expected_tables": 1,
+          "picture_references": 0,
+          "cells_matched": 38,
+          "cells_total": 40,
+          "rows_matched": 6,
+          "rows_total": 8
+        },
+        {
+          "page": 15,
+          "case": "scan_blue_150",
+          "markdown_tables": 1,
+          "expected_tables": 1,
+          "picture_references": 0,
+          "cells_matched": 38,
+          "cells_total": 40,
+          "rows_matched": 6,
+          "rows_total": 8
+        },
+        {
+          "page": 16,
+          "case": "scan_95",
+          "markdown_tables": 1,
+          "expected_tables": 1,
+          "picture_references": 0,
+          "cells_matched": 39,
+          "cells_total": 40,
+          "rows_matched": 7,
+          "rows_total": 8
+        },
+        {
+          "page": 17,
+          "case": "scan_rotated",
+          "markdown_tables": 1,
+          "expected_tables": 1,
+          "picture_references": 0,
+          "cells_matched": 38,
+          "cells_total": 40,
+          "rows_matched": 6,
+          "rows_total": 8
+        },
+        {
+          "page": 18,
+          "case": "screen_table",
+          "markdown_tables": 1,
+          "expected_tables": 1,
+          "picture_references": 0,
+          "cells_matched": 40,
+          "cells_total": 40,
+          "rows_matched": 8,
+          "rows_total": 8
+        }
+      ],
+      "scope": "All expected body cells of this controlled fixture; not population accuracy"
+    },
+    {
+      "name": "controlled_dense_8",
+      "page_count": 8,
+      "source_sha256": "ffb916902986ef9f1f6fb06c10c1d06f31fd1084f52c941d5a49084b9a7ad01e",
+      "status": "converted",
+      "elapsed_seconds": 154.875,
+      "peak_process_tree_rss_mib": 2572.0,
+      "source_unchanged": true,
+      "versions": {
+        "docling-slim": "2.158.0",
+        "docling-core": "2.110.0",
+        "docling-ibm-models": "4.0.5",
+        "rapidocr": "3.10.1"
+      },
+      "quality_pass_for_selected_checks": false,
+      "asset_checks": {
+        "page_sections": 8,
+        "page_count": 8,
+        "all_page_sections_present": true,
+        "valid_image_references": 8,
+        "page_images": 8,
+        "figure_image_references": 0,
+        "detected_pictures": 0,
+        "detected_tables": 9,
+        "all_asset_hashes_match": true,
+        "page_warnings": []
+      },
+      "totals": {
+        "cells_matched": 1746,
+        "cells_total": 2100,
+        "rows_matched": 195,
+        "rows_total": 232,
+        "critical_matched": 8,
+        "critical_total": 8
+      },
+      "cases": [
+        {
+          "page": 1,
+          "case": "dense_native",
+          "markdown_tables": 1,
+          "expected_tables": 1,
+          "picture_references": 0,
+          "cells_matched": 320,
+          "cells_total": 320,
+          "rows_matched": 32,
+          "rows_total": 32
+        },
+        {
+          "page": 2,
+          "case": "dense_blue",
+          "markdown_tables": 1,
+          "expected_tables": 1,
+          "picture_references": 0,
+          "cells_matched": 320,
+          "cells_total": 320,
+          "rows_matched": 32,
+          "rows_total": 32
+        },
+        {
+          "page": 3,
+          "case": "dense_image_150",
+          "markdown_tables": 1,
+          "expected_tables": 1,
+          "picture_references": 0,
+          "cells_matched": 320,
+          "cells_total": 320,
+          "rows_matched": 32,
+          "rows_total": 32
+        },
+        {
+          "page": 4,
+          "case": "dense_image_95",
+          "markdown_tables": 1,
+          "expected_tables": 1,
+          "picture_references": 0,
+          "cells_matched": 286,
+          "cells_total": 320,
+          "rows_matched": 27,
+          "rows_total": 32
+        },
+        {
+          "page": 5,
+          "case": "dense_borderless_image_150",
+          "markdown_tables": 0,
+          "expected_tables": 1,
+          "picture_references": 0,
+          "cells_matched": 0,
+          "cells_total": 320,
+          "rows_matched": 0,
+          "rows_total": 32
+        },
+        {
+          "page": 6,
+          "case": "dense_scan_150",
+          "markdown_tables": 1,
+          "expected_tables": 1,
+          "picture_references": 0,
+          "cells_matched": 320,
+          "cells_total": 320,
+          "rows_matched": 32,
+          "rows_total": 32
+        },
+        {
+          "page": 7,
+          "case": "two_column_tables",
+          "markdown_tables": 2,
+          "expected_tables": 2,
+          "picture_references": 0,
+          "cells_matched": 80,
+          "cells_total": 80,
+          "rows_matched": 20,
+          "rows_total": 20
+        },
+        {
+          "page": 8,
+          "case": "nested_design_sheet",
+          "markdown_tables": 2,
+          "expected_tables": 2,
+          "picture_references": 0,
+          "cells_matched": 100,
+          "cells_total": 100,
+          "rows_matched": 20,
+          "rows_total": 20
+        }
+      ],
+      "scope": "All expected body cells of this controlled fixture; not population accuracy"
+    },
+    {
+      "name": "jma",
+      "page_count": 5,
+      "source_sha256": "a4f1a24dc8d8cef240249f0b58f77928a151263367e932cd3efecd808fde76b5",
+      "status": "converted",
+      "elapsed_seconds": 36.094,
+      "peak_process_tree_rss_mib": 1952.2,
+      "source_unchanged": true,
+      "versions": {
+        "docling-slim": "2.158.0",
+        "docling-core": "2.110.0",
+        "docling-ibm-models": "4.0.5",
+        "rapidocr": "3.10.1"
+      },
+      "quality_pass_for_selected_checks": false,
+      "asset_checks": {
+        "page_sections": 5,
+        "page_count": 5,
+        "all_page_sections_present": true,
+        "valid_image_references": 5,
+        "page_images": 5,
+        "figure_image_references": 0,
+        "detected_pictures": 0,
+        "detected_tables": 7,
+        "all_asset_hashes_match": true,
+        "page_warnings": []
+      },
+      "totals": {
+        "cells_matched": 12,
+        "cells_total": 14,
+        "rows_matched": 3,
+        "rows_total": 4,
+        "critical_matched": 0,
+        "critical_total": 0
+      },
+      "cases": [
+        {
+          "page": 2,
+          "case": "public_page_2",
+          "markdown_tables": 1,
+          "expected_tables": 1,
+          "picture_references": 0,
+          "cells_matched": 8,
+          "cells_total": 8,
+          "rows_matched": 2,
+          "rows_total": 2
+        },
+        {
+          "page": 3,
+          "case": "public_page_3",
+          "markdown_tables": 2,
+          "expected_tables": 2,
+          "picture_references": 0,
+          "cells_matched": 3,
+          "cells_total": 3,
+          "rows_matched": 1,
+          "rows_total": 1
+        },
+        {
+          "page": 4,
+          "case": "public_page_4",
+          "markdown_tables": 2,
+          "expected_tables": 2,
+          "picture_references": 0,
+          "cells_matched": 1,
+          "cells_total": 3,
+          "rows_matched": 0,
+          "rows_total": 1
+        }
+      ],
+      "source_url": "https://www.jma.go.jp/jma/kishou/know/shindo/jma-shindo-kaisetsu.pdf",
+      "scope": "Selected-page count and cell checks; not whole-document accuracy"
+    },
+    {
+      "name": "pico",
+      "page_count": 31,
+      "source_sha256": "bc6c12c43cba947c61e76331fc6c0a9f979545ff50699b8934adcbc39d4410eb",
+      "status": "converted",
+      "elapsed_seconds": 86.719,
+      "peak_process_tree_rss_mib": 2954.7,
+      "source_unchanged": true,
+      "versions": {
+        "docling-slim": "2.158.0",
+        "docling-core": "2.110.0",
+        "docling-ibm-models": "4.0.5",
+        "rapidocr": "3.10.1"
+      },
+      "quality_pass_for_selected_checks": true,
+      "asset_checks": {
+        "page_sections": 31,
+        "page_count": 31,
+        "all_page_sections_present": true,
+        "valid_image_references": 54,
+        "page_images": 31,
+        "figure_image_references": 23,
+        "detected_pictures": 23,
+        "detected_tables": 9,
+        "all_asset_hashes_match": true,
+        "page_warnings": []
+      },
+      "totals": {
+        "cells_matched": 30,
+        "cells_total": 30,
+        "rows_matched": 6,
+        "rows_total": 6,
+        "critical_matched": 0,
+        "critical_total": 0
+      },
+      "cases": [
+        {
+          "page": 13,
+          "case": "public_page_13",
+          "markdown_tables": 1,
+          "expected_tables": 1,
+          "picture_references": 0,
+          "cells_matched": 14,
+          "cells_total": 14,
+          "rows_matched": 2,
+          "rows_total": 2
+        },
+        {
+          "page": 18,
+          "case": "public_page_18",
+          "markdown_tables": 2,
+          "expected_tables": 2,
+          "picture_references": 1,
+          "cells_matched": 16,
+          "cells_total": 16,
+          "rows_matched": 4,
+          "rows_total": 4
+        }
+      ],
+      "source_url": "https://datasheets.raspberrypi.org/pico/pico_datasheet.pdf",
+      "scope": "Selected-page count and cell checks; not whole-document accuracy"
+    },
+    {
+      "name": "ipa-requirements",
+      "page_count": 76,
+      "source_sha256": "cd6fb7de59c4ad3f7cbe79b3016f071fb4db1944d522db3cbe1c8408151bde94",
+      "status": "converted",
+      "elapsed_seconds": 189.0,
+      "peak_process_tree_rss_mib": 4042.7,
+      "source_unchanged": true,
+      "versions": {
+        "docling-slim": "2.158.0",
+        "docling-core": "2.110.0",
+        "docling-ibm-models": "4.0.5",
+        "rapidocr": "3.10.1"
+      },
+      "quality_pass_for_selected_checks": false,
+      "asset_checks": {
+        "page_sections": 76,
+        "page_count": 76,
+        "all_page_sections_present": true,
+        "valid_image_references": 207,
+        "page_images": 76,
+        "figure_image_references": 131,
+        "detected_pictures": 131,
+        "detected_tables": 14,
+        "all_asset_hashes_match": true,
+        "page_warnings": []
+      },
+      "totals": {
+        "cells_matched": 4,
+        "cells_total": 6,
+        "rows_matched": 2,
+        "rows_total": 3,
+        "critical_matched": 0,
+        "critical_total": 0
+      },
+      "cases": [
+        {
+          "page": 36,
+          "case": "public_page_36",
+          "markdown_tables": 1,
+          "expected_tables": 1,
+          "picture_references": 1,
+          "cells_matched": 0,
+          "cells_total": 0,
+          "rows_matched": 0,
+          "rows_total": 0
+        },
+        {
+          "page": 37,
+          "case": "public_page_37",
+          "markdown_tables": 1,
+          "expected_tables": 1,
+          "picture_references": 1,
+          "cells_matched": 0,
+          "cells_total": 0,
+          "rows_matched": 0,
+          "rows_total": 0
+        },
+        {
+          "page": 42,
+          "case": "public_page_42",
+          "markdown_tables": 2,
+          "expected_tables": 2,
+          "picture_references": 0,
+          "cells_matched": 4,
+          "cells_total": 6,
+          "rows_matched": 2,
+          "rows_total": 3
+        }
+      ],
+      "source_url": "https://www.ipa.go.jp/publish/qv6pgp000000a6t8-att/000085749.pdf",
+      "scope": "Selected-page count and cell checks; not whole-document accuracy"
+    }
+  ],
+  "exploratory_layout_diagnostic": [
+    {
+      "source": "jma",
+      "source_page": 4,
+      "layout_labels": {
+        "page_footer": 1,
+        "section_header": 2,
+        "table": 2,
+        "list_item": 2,
+        "footnote": 2
+      }
+    },
+    {
+      "source": "ipa-requirements",
+      "source_page": 71,
+      "layout_labels": {
+        "page_footer": 2,
+        "section_header": 2,
+        "picture": 2,
+        "text": 1
+      }
+    },
+    {
+      "source": "ipa-requirements",
+      "source_page": 72,
+      "layout_labels": {
+        "page_footer": 2,
+        "picture": 2,
+        "text": 1,
+        "section_header": 2,
+        "page_header": 1,
+        "key_value_region": 1
+      }
+    },
+    {
+      "source": "ipa-requirements",
+      "source_page": 73,
+      "layout_labels": {
+        "page_footer": 2,
+        "section_header": 2,
+        "text": 1,
+        "picture": 2,
+        "page_header": 1
+      }
+    }
+  ],
+  "layout_diagnostic_table_mode": "TableFormerMode.ACCURATE",
+  "production_converter_changed": false,
+  "new_dependencies_installed": false
+}
