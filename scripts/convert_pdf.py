@@ -62,6 +62,7 @@ def save_document(document, source, output, source_sha256, page_count, *, uprigh
     """Publish a complete portable bundle only after all page/image checks pass."""
     from docling_core.types.doc import ContentLayer, ImageRefMode
     import pypdfium2
+    from pdf_picture_tables import recover_picture_tables
     from pdf_refinements import restore_table_tails, move_column_heading
 
     rotations = rotations or {}
@@ -79,6 +80,7 @@ def save_document(document, source, output, source_sha256, page_count, *, uprigh
                     text.close()
             finally:
                 page.close()
+    picture_tables = recover_picture_tables(document, source, native_pages, ROOT / ".tools/models")
     assets, manifest = check_destinations(output)
     if sorted(document.pages) != list(range(1, page_count + 1)):
         raise ValueError("Converted page numbers do not match the source PDF")
@@ -128,6 +130,11 @@ def save_document(document, source, output, source_sha256, page_count, *, uprigh
                 changes.extend(moves)
             if "<!-- image -->" in body:
                 raise ValueError(f"A detected picture was not saved on page {number}")
+            if picture_tables.get(number):
+                recovered, evidence = zip(*picture_tables[number])
+                changes.extend(evidence)
+                body += ("\n\n**画像領域の罫線から復元した表（OCRを含む場合あり・原本と照合）**\n\n"
+                         + "\n\n".join(recovered))
             page_link = quote(f"{assets.name}/pages/{page_image.name}")
             parts.append(f"## 原資料 {number}ページ\n\n{body.strip()}\n\n"
                          f"![原資料 {number}ページ（図・配置の確認用）]({page_link})\n")
@@ -156,6 +163,7 @@ def save_document(document, source, output, source_sha256, page_count, *, uprigh
                   "refinements": {"version": 1, "changes": changes,
                                   "orientation_audit": orientation_audit or []},
                   "detected_pictures": len(document.pictures), "detected_tables": len(document.tables),
+                  "recovered_picture_tables": sum(map(len, picture_tables.values())),
                   "linked_images": len(linked_images), "assets": files,
                   "limitations": ["Extraction and OCR require review against page images.",
                                   "Page images retain diagrams that layout detection may not extract."]}

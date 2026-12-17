@@ -33,6 +33,17 @@ def choose_orientation(readings):
     return 0
 
 
+def make_local_ocr(models):
+    from rapidocr import RapidOCR
+
+    return RapidOCR(params={
+        "Global.use_cls": False, "Global.log_level": "error", "Global.text_score": 0.0,
+        "EngineConfig.onnxruntime.intra_op_num_threads": 2,
+        "Det.model_path": str(models / "rapidocr/PP-OCRv6_det_small.onnx"),
+        "Cls.model_path": str(models / "rapidocr/ch_ppocr_mobile_v2.0_cls_mobile.onnx"),
+        "Rec.model_path": str(models / "rapidocr/PP-OCRv6_rec_small.onnx")})
+
+
 def orient_scanned_pages(source, prepared, models, *, upright=False):
     """Change rotation metadata in a temporary copy, keeping the source untouched."""
     import pypdfium2 as pdfium
@@ -61,13 +72,7 @@ def orient_scanned_pages(source, prepared, models, *, upright=False):
                 if image_area < area * 0.65:
                     continue
                 if engine is None:
-                    from rapidocr import RapidOCR
-                    engine = RapidOCR(params={
-                        "Global.use_cls": False, "Global.log_level": "error", "Global.text_score": 0.0,
-                        "EngineConfig.onnxruntime.intra_op_num_threads": 2,
-                        "Det.model_path": str(models / "rapidocr/PP-OCRv6_det_small.onnx"),
-                        "Cls.model_path": str(models / "rapidocr/ch_ppocr_mobile_v2.0_cls_mobile.onnx"),
-                        "Rec.model_path": str(models / "rapidocr/PP-OCRv6_rec_small.onnx")})
+                    engine = make_local_ocr(models)
                 bitmap = page.render(scale=2)
                 try:
                     image = bitmap.to_pil().convert("RGB")
